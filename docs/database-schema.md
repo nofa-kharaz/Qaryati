@@ -62,4 +62,154 @@
 - Governorates are stored separately to avoid repeating their names in every village record.
 - A governorate must exist before villages can reference it.
 - A governorate with linked villages cannot be deleted without handling those references.
+- ## 3. Village Names
+**Table:** village_names
+**Purpose:** Store alternative, former, historical names and transliterations.
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| village_id | BIGINT | NOT NULL, FK -> villages.id |
+| name | VARCHAR(150) | NOT NULL |
+| language_code | VARCHAR(10) | NULL |
+| name_type | VARCHAR(30) | NOT NULL |
+| valid_from_year | INT | NULL |
+| valid_to_year | INT | NULL |
+| reference_id | BIGINT | NULL, FK -> references.id |
+
+## 4. Historical Events
+**Table:** historical_events
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| village_id | BIGINT | NOT NULL, FK -> villages.id |
+| title | VARCHAR(200) | NOT NULL |
+| description | TEXT | NULL |
+| start_year | INT | NULL |
+| end_year | INT | NULL |
+| period_name | VARCHAR(100) | NULL |
+| reference_id | BIGINT | NULL, FK -> references.id |
+
+## 5. Landmarks
+**Table:** landmarks
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| village_id | BIGINT | NOT NULL, FK -> villages.id |
+| name | VARCHAR(200) | NOT NULL |
+| type | VARCHAR(60) | NOT NULL |
+| description | TEXT | NULL |
+| latitude | DECIMAL(10,7) | NULL |
+| longitude | DECIMAL(10,7) | NULL |
+| reference_id | BIGINT | NULL, FK -> references.id |
+
+## 6. Heritage
+**Table:** heritage
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| village_id | BIGINT | NOT NULL, FK -> villages.id |
+| title | VARCHAR(200) | NOT NULL |
+| category | VARCHAR(60) | NOT NULL |
+| description | TEXT | NULL |
+| reference_id | BIGINT | NULL, FK -> references.id |
+
+## 7. Population Records
+**Table:** population_records
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| village_id | BIGINT | NOT NULL, FK -> villages.id |
+| year | INT | NOT NULL |
+| population | INT | NOT NULL |
+| reference_id | BIGINT | NOT NULL, FK -> references.id |
+
+## 8. References
+**Table:** references
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| title | VARCHAR(255) | NOT NULL |
+| author | VARCHAR(200) | NULL |
+| source_type | VARCHAR(50) | NOT NULL |
+| url | VARCHAR(1000) | NULL |
+| publication_year | INT | NULL |
+
+## 9. Audit Logs
+**Table:** audit_logs
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| user_id | BIGINT | NULL, FK -> users.id |
+| entity_type | VARCHAR(100) | NOT NULL |
+| entity_id | BIGINT | NOT NULL |
+| action | VARCHAR(30) | NOT NULL |
+| old_value | JSON | NULL |
+| new_value | JSON | NULL |
+| changed_at | DATETIME | NOT NULL |
+
+## 10. Crops
+**Table:** crops
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| name_ar | VARCHAR(150) | NOT NULL, UNIQUE |
+| name_en | VARCHAR(150) | NULL |
+
+## 11. Village Crops
+**Table:** village_crops
+| Column | Type | Constraint |
+|---|---|---|
+| village_id | BIGINT | PK (composite), FK -> villages.id |
+| crop_id | BIGINT | PK (composite), FK -> crops.id |
+| notes | TEXT | NULL |
+
+## 12. Industries
+**Table:** industries
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| village_id | BIGINT | NOT NULL, FK -> villages.id |
+| name | VARCHAR(200) | NOT NULL |
+| type | VARCHAR(60) | NOT NULL |
+| description | TEXT | NULL |
+
+## 13. Facilities
+**Table:** facilities
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| village_id | BIGINT | NOT NULL, FK -> villages.id |
+| name | VARCHAR(200) | NOT NULL |
+| type | VARCHAR(60) | NOT NULL |
+| description | TEXT | NULL |
+
+## 14. Users
+**Table:** users
+| Column | Type | Constraint |
+|---|---|---|
+| id | BIGINT | PK, AUTO_INCREMENT |
+| username | VARCHAR(100) | NOT NULL, UNIQUE |
+| email | VARCHAR(255) | NOT NULL, UNIQUE |
+| password_hash | VARCHAR(255) | NOT NULL |
+| role | VARCHAR(30) | NOT NULL |
+| created_at | DATETIME | NOT NULL |
+
+## Shared Design Rules
+- All village-specific tables reference villages.id.
+- Foreign keys must point to existing records.
+- Missing optional information is stored as NULL.
+- Population values cannot be negative.
+- Population records include a year and a source.
+- All latitude values must be between -90 and 90.
+- All longitude values must be between -180 and 180.
+- Historical date ranges must be valid when both ends are known.
+- The village_crops table uses a composite primary key.
+- The villages table uses soft deletion; related historical records are preserved.
+- All important changes must be recorded in audit_logs.
+- Passwords must be stored as secure hashes, never plaintext.
+- Data conflicts must be reviewed rather than silently overwritten.
+- Indexing will be added for frequently searched names, governorate IDs, foreign keys, historical periods, and population years, based on query and performance testing.
+- Use Flyway migrations to implement schema changes consistently.
+- This is the initial design and must be reviewed by the team before implementation.
+
   
