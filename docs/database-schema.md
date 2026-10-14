@@ -41,3 +41,25 @@
 - Population history, heritage, agriculture, and industries are stored in separate tables.
 - Missing optional geographic data is stored as NULL.
 - This is an initial schema design and is subject to team review before implementation.
+- 
+## 2. Governorates
+
+**Table:** `governorates`
+
+**Purpose:** Store governorate information and link each village to its governorate.
+
+| Column | Data Type | Constraint |
+|---|---|---|
+| id | BIGINT | PRIMARY KEY, AUTO_INCREMENT |
+| name_ar | VARCHAR(100) | NOT NULL, UNIQUE |
+| name_en | VARCHAR(100) | NULL |
+
+**Relationships:**
+- One governorate can have many villages (One-to-Many).
+- `villages.governorate_id` references `governorates.id`.
+
+**Design Notes:**
+- Governorates are stored separately to avoid repeating their names in every village record.
+- A governorate must exist before villages can reference it.
+- A governorate with linked villages cannot be deleted without handling those references.
+  
