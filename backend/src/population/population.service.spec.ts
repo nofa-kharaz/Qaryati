@@ -22,18 +22,17 @@ describe('PopulationService', () => {
   const mockAuditService = {
     logChange: jest.fn(),
   };
-
-  const mockDataSource = {
-    transaction: jest.fn(async (callback) =>
-      callback({
-        getRepository: () => mockRepository,
-      }),
-    ),
-  };
+const mockManager = {
+  getRepository: jest.fn(() => mockRepository),
+  query: jest.fn(),
+};
+const mockDataSource = {
+  transaction: jest.fn(async (callback) => callback(mockManager)),
+};
 
   beforeEach(async () => {
     jest.clearAllMocks();
-
+mockManager.query.mockResolvedValue([{ id: '1' }]);
     const module: TestingModule =
       await Test.createTestingModule({
         providers: [
@@ -154,4 +153,47 @@ describe('PopulationService', () => {
       ['1'],
     );
   });
+  it('should reject creating population for missing village', async () => {
+  mockManager.query.mockResolvedValueOnce([]);
+
+  await expect(
+    service.create('99999', 2022, 6500, '1'),
+  ).rejects.toThrow('Village not found');
+
+  expect(mockRepository.save).not.toHaveBeenCalled();
+  expect(mockAuditService.logChange).not.toHaveBeenCalled();
+});
+
+it('should reject creating population with missing reference', async () => {
+  mockManager.query
+    .mockResolvedValueOnce([{ id: '1' }])
+    .mockResolvedValueOnce([]);
+
+  await expect(
+    service.create('1', 2022, 6500, '99999'),
+  ).rejects.toThrow('Reference not found');
+
+  expect(mockRepository.save).not.toHaveBeenCalled();
+  expect(mockAuditService.logChange).not.toHaveBeenCalled();
+});
+
+it('should reject updating population with missing reference', async () => {
+  const record = {
+    id: '1',
+    villageId: '1',
+    year: 2020,
+    population: 5500,
+    referenceId: '1',
+  };
+
+  mockRepository.findOneBy.mockResolvedValue(record);
+  mockManager.query.mockResolvedValueOnce([]);
+
+  await expect(
+    service.update('1', { referenceId: '99999' }),
+  ).rejects.toThrow('Reference not found');
+
+  expect(mockRepository.save).not.toHaveBeenCalled();
+  expect(mockAuditService.logChange).not.toHaveBeenCalled();
+});
 });

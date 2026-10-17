@@ -26,7 +26,23 @@ export class PopulationService {
   ): Promise<Population> {
     return this.dataSource.transaction(async (manager) => {
       const repository = manager.getRepository(Population);
+const village = await manager.query(
+  'SELECT id FROM villages WHERE id = ? LIMIT 1',
+  [villageId],
+);
 
+if (village.length === 0) {
+  throw new NotFoundException('Village not found');
+}
+
+const reference = await manager.query(
+  'SELECT id FROM `references` WHERE id = ? LIMIT 1',
+  [referenceId],
+);
+
+if (reference.length === 0) {
+  throw new NotFoundException('Reference not found');
+}
       const record = repository.create({
         villageId,
         year,
@@ -86,7 +102,16 @@ export class PopulationService {
         population: record.population,
         referenceId: record.referenceId,
       };
+if (data.referenceId !== undefined) {
+  const reference = await manager.query(
+    'SELECT id FROM `references` WHERE id = ? LIMIT 1',
+    [data.referenceId],
+  );
 
+  if (reference.length === 0) {
+    throw new NotFoundException('Reference not found');
+  }
+}
       Object.assign(record, data);
 
       const updatedRecord = await repository.save(record);
