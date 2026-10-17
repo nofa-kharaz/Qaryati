@@ -7,6 +7,10 @@ import { AppService } from './app.service';
 import { PopulationModule } from './population/population.module';
 import { ReferencesModule } from './references/references.module';
 import { AuditModule } from './audit/audit.module';
+import { VillagesModule } from './villages/villages.module';
+import { GeocodingModule } from './geocoding/geocoding.module';
+import { GovernoratesModule } from './governorates/governorates.module';
+
 
 @Module({
   imports: [
@@ -34,6 +38,11 @@ import { AuditModule } from './audit/audit.module';
     ReferencesModule,
 
     AuditModule,
+    VillagesModule,
+    
+GovernoratesModule,
+GeocodingModule,
+
   ],
   controllers: [AppController],
   providers: [AppService],
