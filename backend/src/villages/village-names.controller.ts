@@ -1,0 +1,60 @@
+
+import {
+  Controller,
+  Get,
+  Post,
+  Patch,
+  Delete,
+  Param,
+  Body,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
+
+import { VillageNamesService } from './village-names.service';
+import { CreateVillageNameDto } from './dto/create-village-name.dto';
+import { UpdateVillageNameDto } from './dto/update-village-name.dto';
+
+@Controller('api/v1')
+export class VillageNamesController {
+  constructor(
+    private readonly villageNamesService: VillageNamesService,
+  ) {}
+
+  // Add a new name to a village
+  @Post('villages/:villageId/names')
+  create(
+    @Param('villageId') villageId: string,
+    @Body() dto: CreateVillageNameDto,
+  ) {
+    return this.villageNamesService.create(villageId, dto);
+  }
+
+  // Get all names of a village
+  @Get('villages/:villageId/names')
+  findAll(@Param('villageId') villageId: string) {
+    return this.villageNamesService.findAll(villageId);
+  }
+
+  // Get one village name
+  @Get('village-names/:id')
+  findOne(@Param('id') id: string) {
+    return this.villageNamesService.findOne(id);
+  }
+
+  // Update a village name
+  @Patch('village-names/:id')
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateVillageNameDto,
+  ) {
+    return this.villageNamesService.update(id, dto);
+  }
+
+  // Delete a village name
+  @Delete('village-names/:id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async remove(@Param('id') id: string) {
+    await this.villageNamesService.remove(id);
+  }
+}
