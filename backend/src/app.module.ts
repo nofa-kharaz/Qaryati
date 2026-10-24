@@ -10,7 +10,7 @@ import { AuditModule } from './audit/audit.module';
 import { VillagesModule } from './villages/villages.module';
 import { GeocodingModule } from './geocoding/geocoding.module';
 import { GovernoratesModule } from './governorates/governorates.module';
-
+import { HistoryModule } from './history/history.module';
 
 @Module({
   imports: [
@@ -42,6 +42,7 @@ import { GovernoratesModule } from './governorates/governorates.module';
     
 GovernoratesModule,
 GeocodingModule,
+HistoryModule,
 
   ],
   controllers: [AppController],
