@@ -12,6 +12,7 @@ import { GovernoratesModule } from './governorates/governorates.module';
 import { FacilitiesModule } from './facilities/facilities.module';
 import { CropsModule } from './crops/crops.module';
 import { VillageCropsModule } from './village-crops/village-crops.module';
+import { HistoryModule } from './history/history.module';
 
 @Module({
   imports: [
@@ -40,12 +41,13 @@ import { VillageCropsModule } from './village-crops/village-crops.module';
 
     AuditModule,
     VillagesModule,
-    
-GovernoratesModule,
-GeocodingModule,
-FacilitiesModule,
-CropsModule,
-VillageCropsModule,
+
+    GovernoratesModule,
+    GeocodingModule,
+    FacilitiesModule,
+    CropsModule,
+    VillageCropsModule,
+    HistoryModule,
   ],
   controllers: [AppController],
   providers: [AppService],
