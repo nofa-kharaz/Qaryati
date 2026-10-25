@@ -11,7 +11,7 @@ import { GeocodingModule } from './geocoding/geocoding.module';
 import { GovernoratesModule } from './governorates/governorates.module';
 import { FacilitiesModule } from './facilities/facilities.module';
 import { CropsModule } from './crops/crops.module';
-
+import { VillageCropsModule } from './village-crops/village-crops.module';
 
 @Module({
   imports: [
@@ -45,7 +45,7 @@ GovernoratesModule,
 GeocodingModule,
 FacilitiesModule,
 CropsModule,
-
+VillageCropsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,0 +1,19 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+
+import { VillageCrop } from './village-crop.entity';
+import { VillageCropsController } from './village-crops.controller';
+import { VillageCropsService } from './village-crops.service';
+import { VillagesModule } from '../villages/villages.module';
+import { CropsModule } from '../crops/crops.module';
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([VillageCrop]),
+    VillagesModule,
+    CropsModule,
+  ],
+  controllers: [VillageCropsController],
+  providers: [VillageCropsService],
+})
+export class VillageCropsModule {}
