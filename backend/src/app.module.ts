@@ -13,7 +13,7 @@ import { FacilitiesModule } from './facilities/facilities.module';
 import { CropsModule } from './crops/crops.module';
 import { VillageCropsModule } from './village-crops/village-crops.module';
 import { HistoryModule } from './history/history.module';
-
+import { IndustriesModule } from './industries/industries.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -48,6 +48,7 @@ import { HistoryModule } from './history/history.module';
     CropsModule,
     VillageCropsModule,
     HistoryModule,
+    IndustriesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
