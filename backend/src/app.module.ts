@@ -14,6 +14,9 @@ import { CropsModule } from './crops/crops.module';
 import { VillageCropsModule } from './village-crops/village-crops.module';
 import { HistoryModule } from './history/history.module';
 import { IndustriesModule } from './industries/industries.module';
+import { ReportsModule } from './reports/reports.module';
+import { UsersModule } from './users/users.module';
+import { AuthModule } from './auth/auth.module';
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -49,6 +52,9 @@ import { IndustriesModule } from './industries/industries.module';
     VillageCropsModule,
     HistoryModule,
     IndustriesModule,
+    ReportsModule,
+    UsersModule,
+AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
