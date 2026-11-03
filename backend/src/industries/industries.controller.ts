@@ -7,9 +7,13 @@ import {
   Param,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
 import { IndustriesService } from './industries.service';
 import { CreateIndustryDto } from './dto/create-industry.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('api/v1')
 export class IndustriesController {
@@ -21,6 +25,8 @@ export class IndustriesController {
   }
 
   @Post('villages/:villageId/industries')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   create(
     @Param('villageId') villageId: string,
     @Body() dto: CreateIndustryDto,
@@ -29,6 +35,8 @@ export class IndustriesController {
   }
 
   @Patch('industries/:industryId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   update(
     @Param('industryId') industryId: string,
     @Body() dto: Partial<CreateIndustryDto>,
@@ -37,6 +45,8 @@ export class IndustriesController {
   }
 
   @Delete('industries/:industryId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   @HttpCode(204)
   remove(@Param('industryId') industryId: string) {
     return this.industriesService.remove(industryId);
