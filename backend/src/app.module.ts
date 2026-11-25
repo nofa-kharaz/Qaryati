@@ -12,6 +12,7 @@ import { GeocodingModule } from './geocoding/geocoding.module';
 import { GovernoratesModule } from './governorates/governorates.module';
 import { HistoryModule } from './history/history.module';
 import { HistoricalEventsModule } from './historical-events/historical-events.module';
+import { LandmarksModule } from './landmarks/landmarks.module';
 
 @Module({
   imports: [
@@ -45,6 +46,8 @@ import { HistoricalEventsModule } from './historical-events/historical-events.mo
     GeocodingModule,
     HistoryModule,
     HistoricalEventsModule,
+    LandmarksModule,
+
 
   ],
   controllers: [AppController],
