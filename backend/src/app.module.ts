@@ -11,6 +11,7 @@ import { VillagesModule } from './villages/villages.module';
 import { GeocodingModule } from './geocoding/geocoding.module';
 import { GovernoratesModule } from './governorates/governorates.module';
 import { HistoryModule } from './history/history.module';
+import { HistoricalEventsModule } from './historical-events/historical-events.module';
 
 @Module({
   imports: [
@@ -40,9 +41,10 @@ import { HistoryModule } from './history/history.module';
     AuditModule,
     VillagesModule,
     
-GovernoratesModule,
-GeocodingModule,
-HistoryModule,
+    GovernoratesModule,
+    GeocodingModule,
+    HistoryModule,
+    HistoricalEventsModule,
 
   ],
   controllers: [AppController],
