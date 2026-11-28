@@ -13,6 +13,7 @@ import { GovernoratesModule } from './governorates/governorates.module';
 import { HistoryModule } from './history/history.module';
 import { HistoricalEventsModule } from './historical-events/historical-events.module';
 import { LandmarksModule } from './landmarks/landmarks.module';
+import { HistoricalSearchModule } from './historical-search/historical-search.module';
 
 @Module({
   imports: [
@@ -47,6 +48,7 @@ import { LandmarksModule } from './landmarks/landmarks.module';
     HistoryModule,
     HistoricalEventsModule,
     LandmarksModule,
+    HistoricalSearchModule,
 
 
   ],
