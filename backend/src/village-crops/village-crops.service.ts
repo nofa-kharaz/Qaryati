@@ -11,6 +11,7 @@ import { SearchByCropDto } from './dto/search-by-crop.dto';
 import { VillagesService } from '../villages/villages.service';
 import { CropsService } from '../crops/crops.service';
 import { Village } from '../villages/village.entity';
+import { AuditService } from '../audit/audit.service';
 
 @Injectable()
 export class VillageCropsService {
@@ -19,6 +20,7 @@ export class VillageCropsService {
     private readonly villageCropsRepository: Repository<VillageCrop>,
     private readonly villagesService: VillagesService,
     private readonly cropsService: CropsService,
+    private readonly auditService: AuditService,
   ) {}
 
   async findByVillage(villageId: string): Promise<VillageCrop[]> {
@@ -62,6 +64,7 @@ export class VillageCropsService {
   async create(
     villageId: string,
     dto: CreateVillageCropDto,
+    actorId: string | null = null,
   ): Promise<VillageCrop> {
     await this.villagesService.findOne(villageId);
     await this.cropsService.findOne(dto.cropId);
@@ -79,10 +82,23 @@ export class VillageCropsService {
       cropId: dto.cropId,
       notes: dto.notes ?? null,
     });
-    return this.villageCropsRepository.save(link);
+    const saved = await this.villageCropsRepository.save(link);
+
+    await this.auditService.logChange({
+      actorId,
+      entityType: 'village_crops',
+      entityId: villageId,
+      action: 'CREATE',
+      changeDetails: { before: null, after: saved },
+    });
+    return saved;
   }
 
-  async remove(villageId: string, cropId: string): Promise<void> {
+  async remove(
+    villageId: string,
+    cropId: string,
+    actorId: string | null = null,
+  ): Promise<void> {
     const result = await this.villageCropsRepository.delete({
       villageId,
       cropId,
@@ -90,5 +106,13 @@ export class VillageCropsService {
     if (!result.affected) {
       throw new NotFoundException('Link not found');
     }
+
+    await this.auditService.logChange({
+      actorId,
+      entityType: 'village_crops',
+      entityId: villageId,
+      action: 'DELETE',
+      changeDetails: { before: { villageId, cropId }, after: null },
+    });
   }
 }

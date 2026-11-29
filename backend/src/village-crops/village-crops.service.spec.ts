@@ -6,6 +6,7 @@ import { VillageCrop } from './village-crop.entity';
 import { VillageCropsService } from './village-crops.service';
 import { VillagesService } from '../villages/villages.service';
 import { CropsService } from '../crops/crops.service';
+import { AuditService } from '../audit/audit.service';
 
 describe('VillageCropsService', () => {
   let service: VillageCropsService;
@@ -19,6 +20,7 @@ describe('VillageCropsService', () => {
   };
   const mockVillagesService = { findOne: jest.fn() };
   const mockCropsService = { findOne: jest.fn() };
+  const mockAuditService = { logChange: jest.fn() };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -29,6 +31,7 @@ describe('VillageCropsService', () => {
         { provide: getRepositoryToken(VillageCrop), useValue: mockRepository },
         { provide: VillagesService, useValue: mockVillagesService },
         { provide: CropsService, useValue: mockCropsService },
+        { provide: AuditService, useValue: mockAuditService },
       ],
     }).compile();
 
@@ -99,5 +102,25 @@ describe('VillageCropsService', () => {
     mockRepository.delete.mockResolvedValue({ affected: 0 });
 
     await expect(service.remove('1', '999')).rejects.toThrow(NotFoundException);
+  });
+
+  it('should write an audit log when a crop is linked', async () => {
+    const link = { villageId: '1', cropId: '1', notes: null };
+    mockVillagesService.findOne.mockResolvedValue({ id: '1' });
+    mockCropsService.findOne.mockResolvedValue({ id: '1' });
+    mockRepository.findOneBy.mockResolvedValue(null);
+    mockRepository.create.mockReturnValue(link);
+    mockRepository.save.mockResolvedValue(link);
+
+    await service.create('1', { cropId: '1' }, '5');
+
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        actorId: '5',
+        entityType: 'village_crops',
+        entityId: '1',
+        action: 'CREATE',
+      }),
+    );
   });
 });

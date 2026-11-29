@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { FacilitiesService } from './facilities.service';
@@ -14,6 +15,7 @@ import { CreateFacilityDto } from './dto/create-facility.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
+import type { AuthRequest } from '../auth/auth-request';
 
 @Controller('api/v1')
 export class FacilitiesController {
@@ -30,8 +32,9 @@ export class FacilitiesController {
   create(
     @Param('villageId') villageId: string,
     @Body() dto: CreateFacilityDto,
+    @Req() req: AuthRequest,
   ) {
-    return this.facilitiesService.create(villageId, dto);
+    return this.facilitiesService.create(villageId, dto, req.user.userId);
   }
 
   @Patch('facilities/:facilityId')
@@ -40,15 +43,16 @@ export class FacilitiesController {
   update(
     @Param('facilityId') facilityId: string,
     @Body() dto: Partial<CreateFacilityDto>,
+    @Req() req: AuthRequest,
   ) {
-    return this.facilitiesService.update(facilityId, dto);
+    return this.facilitiesService.update(facilityId, dto, req.user.userId);
   }
 
   @Delete('facilities/:facilityId')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin', 'editor')
   @HttpCode(204)
-  remove(@Param('facilityId') facilityId: string) {
-    return this.facilitiesService.remove(facilityId);
+  remove(@Param('facilityId') facilityId: string, @Req() req: AuthRequest) {
+    return this.facilitiesService.remove(facilityId, req.user.userId);
   }
 }

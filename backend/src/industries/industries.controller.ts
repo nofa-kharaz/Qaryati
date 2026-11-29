@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { IndustriesService } from './industries.service';
@@ -14,6 +15,7 @@ import { CreateIndustryDto } from './dto/create-industry.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
+import type { AuthRequest } from '../auth/auth-request';
 
 @Controller('api/v1')
 export class IndustriesController {
@@ -30,8 +32,9 @@ export class IndustriesController {
   create(
     @Param('villageId') villageId: string,
     @Body() dto: CreateIndustryDto,
+    @Req() req: AuthRequest,
   ) {
-    return this.industriesService.create(villageId, dto);
+    return this.industriesService.create(villageId, dto, req.user.userId);
   }
 
   @Patch('industries/:industryId')
@@ -40,15 +43,16 @@ export class IndustriesController {
   update(
     @Param('industryId') industryId: string,
     @Body() dto: Partial<CreateIndustryDto>,
+    @Req() req: AuthRequest,
   ) {
-    return this.industriesService.update(industryId, dto);
+    return this.industriesService.update(industryId, dto, req.user.userId);
   }
 
   @Delete('industries/:industryId')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin', 'editor')
   @HttpCode(204)
-  remove(@Param('industryId') industryId: string) {
-    return this.industriesService.remove(industryId);
+  remove(@Param('industryId') industryId: string, @Req() req: AuthRequest) {
+    return this.industriesService.remove(industryId, req.user.userId);
   }
 }

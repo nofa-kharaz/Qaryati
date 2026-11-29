@@ -5,6 +5,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Industry } from './industry.entity';
 import { IndustriesService } from './industries.service';
 import { VillagesService } from '../villages/villages.service';
+import { AuditService } from '../audit/audit.service';
 
 describe('IndustriesService', () => {
   let service: IndustriesService;
@@ -17,6 +18,7 @@ describe('IndustriesService', () => {
     delete: jest.fn(),
   };
   const mockVillagesService = { findOne: jest.fn() };
+  const mockAuditService = { logChange: jest.fn() };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -26,6 +28,7 @@ describe('IndustriesService', () => {
         IndustriesService,
         { provide: getRepositoryToken(Industry), useValue: mockRepository },
         { provide: VillagesService, useValue: mockVillagesService },
+        { provide: AuditService, useValue: mockAuditService },
       ],
     }).compile();
 
@@ -95,5 +98,23 @@ describe('IndustriesService', () => {
     mockRepository.delete.mockResolvedValue({ affected: 0 });
 
     await expect(service.remove('999')).rejects.toThrow(NotFoundException);
+  });
+
+  it('should write an audit log when an industry is created', async () => {
+    const dto = { name: 'صابون', type: 'craft' };
+    mockVillagesService.findOne.mockResolvedValue({ id: '1' });
+    mockRepository.create.mockReturnValue({ ...dto, villageId: '1' });
+    mockRepository.save.mockResolvedValue({ id: '9', villageId: '1', ...dto });
+
+    await service.create('1', dto, '5');
+
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        actorId: '5',
+        entityType: 'industries',
+        entityId: '9',
+        action: 'CREATE',
+      }),
+    );
   });
 });

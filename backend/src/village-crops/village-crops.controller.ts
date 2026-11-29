@@ -6,6 +6,7 @@ import {
   HttpCode,
   Param,
   Post,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { VillageCropsService } from './village-crops.service';
@@ -13,6 +14,7 @@ import { CreateVillageCropDto } from './dto/create-village-crop.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
+import type { AuthRequest } from '../auth/auth-request';
 
 @Controller('api/v1/villages/:villageId/crops')
 export class VillageCropsController {
@@ -29,8 +31,9 @@ export class VillageCropsController {
   create(
     @Param('villageId') villageId: string,
     @Body() dto: CreateVillageCropDto,
+    @Req() req: AuthRequest,
   ) {
-    return this.villageCropsService.create(villageId, dto);
+    return this.villageCropsService.create(villageId, dto, req.user.userId);
   }
 
   @Delete(':cropId')
@@ -40,7 +43,8 @@ export class VillageCropsController {
   remove(
     @Param('villageId') villageId: string,
     @Param('cropId') cropId: string,
+    @Req() req: AuthRequest,
   ) {
-    return this.villageCropsService.remove(villageId, cropId);
+    return this.villageCropsService.remove(villageId, cropId, req.user.userId);
   }
 }

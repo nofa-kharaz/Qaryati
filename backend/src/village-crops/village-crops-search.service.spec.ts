@@ -6,6 +6,7 @@ import { VillageCrop } from './village-crop.entity';
 import { VillageCropsService } from './village-crops.service';
 import { VillagesService } from '../villages/villages.service';
 import { CropsService } from '../crops/crops.service';
+import { AuditService } from '../audit/audit.service';
 
 describe('VillageCropsService - search by crop', () => {
   let service: VillageCropsService;
@@ -26,6 +27,7 @@ describe('VillageCropsService - search by crop', () => {
   const mockRepository = { createQueryBuilder: jest.fn() };
   const mockVillagesService = { findOne: jest.fn() };
   const mockCropsService = { findOne: jest.fn() };
+  const mockAuditService = { logChange: jest.fn() };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -37,6 +39,7 @@ describe('VillageCropsService - search by crop', () => {
         { provide: getRepositoryToken(VillageCrop), useValue: mockRepository },
         { provide: VillagesService, useValue: mockVillagesService },
         { provide: CropsService, useValue: mockCropsService },
+        { provide: AuditService, useValue: mockAuditService },
       ],
     }).compile();
 

@@ -5,6 +5,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { Facility } from './facility.entity';
 import { FacilitiesService } from './facilities.service';
 import { VillagesService } from '../villages/villages.service';
+import { AuditService } from '../audit/audit.service';
 
 describe('FacilitiesService', () => {
   let service: FacilitiesService;
@@ -21,6 +22,8 @@ describe('FacilitiesService', () => {
     findOne: jest.fn(),
   };
 
+  const mockAuditService = { logChange: jest.fn() };
+
   beforeEach(async () => {
     jest.clearAllMocks();
 
@@ -35,6 +38,7 @@ describe('FacilitiesService', () => {
           provide: VillagesService,
           useValue: mockVillagesService,
         },
+        { provide: AuditService, useValue: mockAuditService },
       ],
     }).compile();
 
@@ -113,5 +117,23 @@ describe('FacilitiesService', () => {
     mockRepository.delete.mockResolvedValue({ affected: 0 });
 
     await expect(service.remove('999')).rejects.toThrow(NotFoundException);
+  });
+
+  it('should write an audit log when a facility is created', async () => {
+    const dto = { name: 'مدرسة', type: 'school' };
+    mockVillagesService.findOne.mockResolvedValue({ id: '1' });
+    mockRepository.create.mockReturnValue({ ...dto, villageId: '1' });
+    mockRepository.save.mockResolvedValue({ id: '7', villageId: '1', ...dto });
+
+    await service.create('1', dto, '5');
+
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        actorId: '5',
+        entityType: 'facilities',
+        entityId: '7',
+        action: 'CREATE',
+      }),
+    );
   });
 });

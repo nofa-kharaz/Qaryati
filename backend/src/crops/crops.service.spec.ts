@@ -4,6 +4,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 
 import { Crop } from './crop.entity';
 import { CropsService } from './crops.service';
+import { AuditService } from '../audit/audit.service';
 
 describe('CropsService', () => {
   let service: CropsService;
@@ -15,6 +16,7 @@ describe('CropsService', () => {
     findOneBy: jest.fn(),
     delete: jest.fn(),
   };
+  const mockAuditService = { logChange: jest.fn() };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -23,6 +25,7 @@ describe('CropsService', () => {
       providers: [
         CropsService,
         { provide: getRepositoryToken(Crop), useValue: mockRepository },
+        { provide: AuditService, useValue: mockAuditService },
       ],
     }).compile();
 
@@ -91,5 +94,22 @@ describe('CropsService', () => {
     mockRepository.delete.mockResolvedValue({ affected: 0 });
 
     await expect(service.remove('999')).rejects.toThrow(NotFoundException);
+  });
+
+  it('should write an audit log when a crop is created', async () => {
+    mockRepository.findOneBy.mockResolvedValue(null);
+    mockRepository.create.mockReturnValue({ nameAr: 'لوز' });
+    mockRepository.save.mockResolvedValue({ id: '3', nameAr: 'لوز' });
+
+    await service.create({ nameAr: 'لوز' }, '5');
+
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        actorId: '5',
+        entityType: 'crops',
+        entityId: '3',
+        action: 'CREATE',
+      }),
+    );
   });
 });
