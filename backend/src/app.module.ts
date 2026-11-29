@@ -17,6 +17,8 @@ import { IndustriesModule } from './industries/industries.module';
 import { ReportsModule } from './reports/reports.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { HistoricalEventsModule } from './historical-events/historical-events.module';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -39,22 +41,20 @@ import { AuthModule } from './auth/auth.module';
     }),
 
     PopulationModule,
-
     ReferencesModule,
-
     AuditModule,
     VillagesModule,
-
     GovernoratesModule,
     GeocodingModule,
     FacilitiesModule,
     CropsModule,
     VillageCropsModule,
     HistoryModule,
+    HistoricalEventsModule,
     IndustriesModule,
     ReportsModule,
     UsersModule,
-AuthModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
