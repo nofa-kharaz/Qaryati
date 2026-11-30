@@ -19,6 +19,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { HistoricalEventsModule } from './historical-events/historical-events.module';
 import { LandmarksModule } from './landmarks/landmarks.module';
+import { HistoricalSearchModule } from './historical-search/historical-search.module';
 
 @Module({
   imports: [
@@ -54,6 +55,7 @@ import { LandmarksModule } from './landmarks/landmarks.module';
     HistoricalEventsModule,
 
     LandmarksModule,
+    HistoricalSearchModule,
     IndustriesModule,
     ReportsModule,
     UsersModule,
