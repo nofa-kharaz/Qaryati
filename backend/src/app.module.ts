@@ -13,6 +13,8 @@ import { FacilitiesModule } from './facilities/facilities.module';
 import { CropsModule } from './crops/crops.module';
 import { VillageCropsModule } from './village-crops/village-crops.module';
 import { HistoryModule } from './history/history.module';
+
+import { HeritageModule } from './heritage/heritage.module';
 import { IndustriesModule } from './industries/industries.module';
 import { ReportsModule } from './reports/reports.module';
 import { UsersModule } from './users/users.module';
@@ -46,6 +48,7 @@ import { HistoricalSearchModule } from './historical-search/historical-search.mo
     ReferencesModule,
     AuditModule,
     VillagesModule,
+
     GovernoratesModule,
     GeocodingModule,
     FacilitiesModule,
@@ -53,6 +56,7 @@ import { HistoricalSearchModule } from './historical-search/historical-search.mo
     VillageCropsModule,
     HistoryModule,
     HistoricalEventsModule,
+    HeritageModule,
 
     LandmarksModule,
     HistoricalSearchModule,
