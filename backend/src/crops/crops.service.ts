@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { Crop } from './crop.entity';
 import { CreateCropDto } from './dto/create-crop.dto';
 import { AuditService } from '../audit/audit.service';
@@ -15,6 +15,7 @@ export class CropsService {
     @InjectRepository(Crop)
     private readonly cropsRepository: Repository<Crop>,
     private readonly auditService: AuditService,
+    private readonly dataSource: DataSource,
   ) {}
 
   findAll(): Promise<Crop[]> {
@@ -33,23 +34,26 @@ export class CropsService {
     dto: CreateCropDto,
     actorId: string | null = null,
   ): Promise<Crop> {
-    const existing = await this.cropsRepository.findOneBy({
-      nameAr: dto.nameAr,
-    });
-    if (existing) {
-      throw new ConflictException('Crop already exists');
-    }
-    const crop = this.cropsRepository.create(dto);
-    const saved = await this.cropsRepository.save(crop);
+    return this.dataSource.transaction(async (manager) => {
+      const repository = manager.getRepository(Crop);
+      const existing = await repository.findOneBy({ nameAr: dto.nameAr });
+      if (existing) {
+        throw new ConflictException('Crop already exists');
+      }
+      const saved = await repository.save(repository.create(dto));
 
-    await this.auditService.logChange({
-      actorId,
-      entityType: 'crops',
-      entityId: saved.id,
-      action: 'CREATE',
-      changeDetails: { before: null, after: saved },
+      await this.auditService.logChange(
+        {
+          actorId,
+          entityType: 'crops',
+          entityId: saved.id,
+          action: 'CREATE',
+          changeDetails: { before: null, after: saved },
+        },
+        manager,
+      );
+      return saved;
     });
-    return saved;
   }
 
   async update(
@@ -57,33 +61,47 @@ export class CropsService {
     dto: Partial<CreateCropDto>,
     actorId: string | null = null,
   ): Promise<Crop> {
-    const crop = await this.findOne(id);
-    const before = { ...crop };
-    Object.assign(crop, dto);
-    const saved = await this.cropsRepository.save(crop);
+    return this.dataSource.transaction(async (manager) => {
+      const repository = manager.getRepository(Crop);
+      const crop = await repository.findOneBy({ id });
+      if (!crop) {
+        throw new NotFoundException('Crop not found');
+      }
+      const before = { ...crop };
+      Object.assign(crop, dto);
+      const saved = await repository.save(crop);
 
-    await this.auditService.logChange({
-      actorId,
-      entityType: 'crops',
-      entityId: id,
-      action: 'UPDATE',
-      changeDetails: { before, after: saved },
+      await this.auditService.logChange(
+        {
+          actorId,
+          entityType: 'crops',
+          entityId: id,
+          action: 'UPDATE',
+          changeDetails: { before, after: saved },
+        },
+        manager,
+      );
+      return saved;
     });
-    return saved;
   }
 
   async remove(id: string, actorId: string | null = null): Promise<void> {
-    const result = await this.cropsRepository.delete({ id });
-    if (!result.affected) {
-      throw new NotFoundException('Crop not found');
-    }
+    await this.dataSource.transaction(async (manager) => {
+      const result = await manager.getRepository(Crop).delete({ id });
+      if (!result.affected) {
+        throw new NotFoundException('Crop not found');
+      }
 
-    await this.auditService.logChange({
-      actorId,
-      entityType: 'crops',
-      entityId: id,
-      action: 'DELETE',
-      changeDetails: { before: { id }, after: null },
+      await this.auditService.logChange(
+        {
+          actorId,
+          entityType: 'crops',
+          entityId: id,
+          action: 'DELETE',
+          changeDetails: { before: { id }, after: null },
+        },
+        manager,
+      );
     });
   }
 }

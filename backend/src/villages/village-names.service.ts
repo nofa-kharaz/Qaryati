@@ -1,15 +1,15 @@
-
 import {
   Injectable,
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { VillageName } from './village-name.entity';
 import { Village } from './village.entity';
 import { CreateVillageNameDto } from './dto/create-village-name.dto';
 import { UpdateVillageNameDto } from './dto/update-village-name.dto';
+import { AuditService } from '../audit/audit.service';
 
 @Injectable()
 export class VillageNamesService {
@@ -19,6 +19,9 @@ export class VillageNamesService {
 
     @InjectRepository(Village)
     private readonly villagesRepository: Repository<Village>,
+
+    private readonly dataSource: DataSource,
+    private readonly auditService: AuditService,
   ) {}
 
   // Check that the village exists and is active
@@ -53,17 +56,37 @@ export class VillageNamesService {
 
     this.validateYears(dto.validFromYear, dto.validToYear);
 
-    const name = this.namesRepository.create({
-      villageId,
-      name: dto.name,
-      languageCode: dto.languageCode ?? null,
-      nameType: dto.nameType,
-      validFromYear: dto.validFromYear ?? null,
-      validToYear: dto.validToYear ?? null,
-      referenceId: dto.referenceId ?? null,
-    });
+    return this.dataSource.transaction(async (manager) => {
+      const repository = manager.getRepository(VillageName);
 
-    return this.namesRepository.save(name);
+      const name = repository.create({
+        villageId,
+        name: dto.name,
+        languageCode: dto.languageCode ?? null,
+        nameType: dto.nameType,
+        validFromYear: dto.validFromYear ?? null,
+        validToYear: dto.validToYear ?? null,
+        referenceId: dto.referenceId ?? null,
+      });
+
+      const saved = await repository.save(name);
+
+      // Audit CREATE
+      await this.auditService.logChange(
+        {
+          entityType: 'village_names',
+          entityId: saved.id,
+          action: 'CREATE',
+          changeDetails: {
+            before: null,
+            after: saved,
+          },
+        },
+        manager,
+      );
+
+      return saved;
+    });
   }
 
   // Get all names of a village
@@ -99,14 +122,54 @@ export class VillageNamesService {
       dto.validToYear ?? name.validToYear,
     );
 
+    // Copy of the old values for the audit log
+    const before = { ...name };
+
     Object.assign(name, dto);
 
-    return this.namesRepository.save(name);
+    return this.dataSource.transaction(async (manager) => {
+      const saved = await manager
+        .getRepository(VillageName)
+        .save(name);
+
+      // Audit UPDATE
+      await this.auditService.logChange(
+        {
+          entityType: 'village_names',
+          entityId: saved.id,
+          action: 'UPDATE',
+          changeDetails: {
+            before,
+            after: saved,
+          },
+        },
+        manager,
+      );
+
+      return saved;
+    });
   }
 
   // Delete a village name
   async remove(id: string): Promise<void> {
-    await this.findOne(id);
-    await this.namesRepository.delete(id);
+    const name = await this.findOne(id);
+
+    await this.dataSource.transaction(async (manager) => {
+      await manager.getRepository(VillageName).delete(id);
+
+      // Audit DELETE
+      await this.auditService.logChange(
+        {
+          entityType: 'village_names',
+          entityId: name.id,
+          action: 'DELETE',
+          changeDetails: {
+            before: name,
+            after: null,
+          },
+        },
+        manager,
+      );
+    });
   }
 }

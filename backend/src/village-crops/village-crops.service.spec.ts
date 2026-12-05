@@ -1,5 +1,6 @@
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { VillageCrop } from './village-crop.entity';
@@ -21,6 +22,11 @@ describe('VillageCropsService', () => {
   const mockVillagesService = { findOne: jest.fn() };
   const mockCropsService = { findOne: jest.fn() };
   const mockAuditService = { logChange: jest.fn() };
+  const mockDataSource = {
+    transaction: jest.fn((work: (manager: unknown) => unknown) =>
+      work({ getRepository: () => mockRepository }),
+    ),
+  };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -32,6 +38,7 @@ describe('VillageCropsService', () => {
         { provide: VillagesService, useValue: mockVillagesService },
         { provide: CropsService, useValue: mockCropsService },
         { provide: AuditService, useValue: mockAuditService },
+        { provide: DataSource, useValue: mockDataSource },
       ],
     }).compile();
 
@@ -121,6 +128,7 @@ describe('VillageCropsService', () => {
         entityId: '1',
         action: 'CREATE',
       }),
+      expect.anything(),
     );
   });
 });

@@ -1,7 +1,5 @@
-
 import {
   Controller,
-  Get,
   Post,
   Patch,
   Delete,
@@ -9,11 +7,15 @@ import {
   Param,
   HttpCode,
   HttpStatus,
+  UseGuards,
 } from '@nestjs/common';
 
 import { HistoricalEventsService } from './historical-events.service';
 import { CreateHistoricalEventDto } from './dto/create-historical-event.dto';
 import { UpdateHistoricalEventDto } from './dto/update-historical-event.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('api/v1')
 export class HistoricalEventsController {
@@ -23,6 +25,8 @@ export class HistoricalEventsController {
 
   // CREATE
   @Post('villages/:villageId/events')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   create(
     @Param('villageId') villageId: string,
     @Body() dto: CreateHistoricalEventDto,
@@ -30,16 +34,10 @@ export class HistoricalEventsController {
     return this.historicalEventsService.create(villageId, dto);
   }
 
-  // READ
-  @Get('villages/:villageId/events')
-  findByVillage(
-    @Param('villageId') villageId: string,
-  ) {
-    return this.historicalEventsService.findByVillage(villageId);
-  }
-
   // UPDATE
   @Patch('events/:eventId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   update(
     @Param('eventId') eventId: string,
     @Body() dto: UpdateHistoricalEventDto,
@@ -49,6 +47,8 @@ export class HistoricalEventsController {
 
   // DELETE
   @Delete('events/:eventId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(
     @Param('eventId') eventId: string,

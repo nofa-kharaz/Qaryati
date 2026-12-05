@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { VillageCrop } from './village-crop.entity';
 import { CreateVillageCropDto } from './dto/create-village-crop.dto';
 import { SearchByCropDto } from './dto/search-by-crop.dto';
@@ -21,6 +21,7 @@ export class VillageCropsService {
     private readonly villagesService: VillagesService,
     private readonly cropsService: CropsService,
     private readonly auditService: AuditService,
+    private readonly dataSource: DataSource,
   ) {}
 
   async findByVillage(villageId: string): Promise<VillageCrop[]> {
@@ -69,29 +70,35 @@ export class VillageCropsService {
     await this.villagesService.findOne(villageId);
     await this.cropsService.findOne(dto.cropId);
 
-    const existing = await this.villageCropsRepository.findOneBy({
-      villageId,
-      cropId: dto.cropId,
-    });
-    if (existing) {
-      throw new ConflictException('Crop already linked to this village');
-    }
+    return this.dataSource.transaction(async (manager) => {
+      const repository = manager.getRepository(VillageCrop);
+      const existing = await repository.findOneBy({
+        villageId,
+        cropId: dto.cropId,
+      });
+      if (existing) {
+        throw new ConflictException('Crop already linked to this village');
+      }
 
-    const link = this.villageCropsRepository.create({
-      villageId,
-      cropId: dto.cropId,
-      notes: dto.notes ?? null,
-    });
-    const saved = await this.villageCropsRepository.save(link);
+      const link = repository.create({
+        villageId,
+        cropId: dto.cropId,
+        notes: dto.notes ?? null,
+      });
+      const saved = await repository.save(link);
 
-    await this.auditService.logChange({
-      actorId,
-      entityType: 'village_crops',
-      entityId: villageId,
-      action: 'CREATE',
-      changeDetails: { before: null, after: saved },
+      await this.auditService.logChange(
+        {
+          actorId,
+          entityType: 'village_crops',
+          entityId: villageId,
+          action: 'CREATE',
+          changeDetails: { before: null, after: saved },
+        },
+        manager,
+      );
+      return saved;
     });
-    return saved;
   }
 
   async remove(
@@ -99,20 +106,24 @@ export class VillageCropsService {
     cropId: string,
     actorId: string | null = null,
   ): Promise<void> {
-    const result = await this.villageCropsRepository.delete({
-      villageId,
-      cropId,
-    });
-    if (!result.affected) {
-      throw new NotFoundException('Link not found');
-    }
+    await this.dataSource.transaction(async (manager) => {
+      const result = await manager
+        .getRepository(VillageCrop)
+        .delete({ villageId, cropId });
+      if (!result.affected) {
+        throw new NotFoundException('Link not found');
+      }
 
-    await this.auditService.logChange({
-      actorId,
-      entityType: 'village_crops',
-      entityId: villageId,
-      action: 'DELETE',
-      changeDetails: { before: { villageId, cropId }, after: null },
+      await this.auditService.logChange(
+        {
+          actorId,
+          entityType: 'village_crops',
+          entityId: villageId,
+          action: 'DELETE',
+          changeDetails: { before: { villageId, cropId }, after: null },
+        },
+        manager,
+      );
     });
   }
 }

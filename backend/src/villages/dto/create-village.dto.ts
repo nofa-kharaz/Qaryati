@@ -1,4 +1,3 @@
-
 import {
   IsString,
   IsNotEmpty,
@@ -9,6 +8,7 @@ import {
   Min,
   Max,
   MaxLength,
+  Matches,
 } from 'class-validator';
 
 export class CreateVillageDto {
@@ -32,6 +32,9 @@ export class CreateVillageDto {
 
   @IsString()
   @IsNotEmpty()
+  @Matches(/^[1-9]\d*$/, {
+    message: 'governorateId must be a positive integer string',
+  })
   governorateId: string;
 
   @IsOptional()

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { DataSource, Repository } from 'typeorm';
 import { Industry } from './industry.entity';
 import { CreateIndustryDto } from './dto/create-industry.dto';
 import { VillagesService } from '../villages/villages.service';
@@ -13,6 +13,7 @@ export class IndustriesService {
     private readonly industriesRepository: Repository<Industry>,
     private readonly villagesService: VillagesService,
     private readonly auditService: AuditService,
+    private readonly dataSource: DataSource,
   ) {}
 
   async findByVillage(villageId: string): Promise<Industry[]> {
@@ -26,17 +27,24 @@ export class IndustriesService {
     actorId: string | null = null,
   ): Promise<Industry> {
     await this.villagesService.findOne(villageId);
-    const industry = this.industriesRepository.create({ ...dto, villageId });
-    const saved = await this.industriesRepository.save(industry);
 
-    await this.auditService.logChange({
-      actorId,
-      entityType: 'industries',
-      entityId: saved.id,
-      action: 'CREATE',
-      changeDetails: { before: null, after: saved },
+    return this.dataSource.transaction(async (manager) => {
+      const repository = manager.getRepository(Industry);
+      const industry = repository.create({ ...dto, villageId });
+      const saved = await repository.save(industry);
+
+      await this.auditService.logChange(
+        {
+          actorId,
+          entityType: 'industries',
+          entityId: saved.id,
+          action: 'CREATE',
+          changeDetails: { before: null, after: saved },
+        },
+        manager,
+      );
+      return saved;
     });
-    return saved;
   }
 
   async update(
@@ -44,41 +52,52 @@ export class IndustriesService {
     dto: Partial<CreateIndustryDto>,
     actorId: string | null = null,
   ): Promise<Industry> {
-    const industry = await this.industriesRepository.findOneBy({
-      id: industryId,
-    });
-    if (!industry) {
-      throw new NotFoundException('Industry not found');
-    }
-    const before = { ...industry };
-    Object.assign(industry, dto);
-    const saved = await this.industriesRepository.save(industry);
+    return this.dataSource.transaction(async (manager) => {
+      const repository = manager.getRepository(Industry);
+      const industry = await repository.findOneBy({ id: industryId });
+      if (!industry) {
+        throw new NotFoundException('Industry not found');
+      }
+      const before = { ...industry };
+      Object.assign(industry, dto);
+      const saved = await repository.save(industry);
 
-    await this.auditService.logChange({
-      actorId,
-      entityType: 'industries',
-      entityId: industryId,
-      action: 'UPDATE',
-      changeDetails: { before, after: saved },
+      await this.auditService.logChange(
+        {
+          actorId,
+          entityType: 'industries',
+          entityId: industryId,
+          action: 'UPDATE',
+          changeDetails: { before, after: saved },
+        },
+        manager,
+      );
+      return saved;
     });
-    return saved;
   }
 
   async remove(
     industryId: string,
     actorId: string | null = null,
   ): Promise<void> {
-    const result = await this.industriesRepository.delete({ id: industryId });
-    if (!result.affected) {
-      throw new NotFoundException('Industry not found');
-    }
+    await this.dataSource.transaction(async (manager) => {
+      const result = await manager
+        .getRepository(Industry)
+        .delete({ id: industryId });
+      if (!result.affected) {
+        throw new NotFoundException('Industry not found');
+      }
 
-    await this.auditService.logChange({
-      actorId,
-      entityType: 'industries',
-      entityId: industryId,
-      action: 'DELETE',
-      changeDetails: { before: { id: industryId }, after: null },
+      await this.auditService.logChange(
+        {
+          actorId,
+          entityType: 'industries',
+          entityId: industryId,
+          action: 'DELETE',
+          changeDetails: { before: { id: industryId }, after: null },
+        },
+        manager,
+      );
     });
   }
 }

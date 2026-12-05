@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { CropsService } from './crops.service';
 import { CreateCropDto } from './dto/create-crop.dto';
+import { UpdateCropDto } from './dto/update-crop.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
@@ -20,11 +21,6 @@ import type { AuthRequest } from '../auth/auth-request';
 @Controller('api/v1/crops')
 export class CropsController {
   constructor(private readonly cropsService: CropsService) {}
-
-  @Get()
-  findAll() {
-    return this.cropsService.findAll();
-  }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
@@ -43,7 +39,7 @@ export class CropsController {
   @Roles('admin', 'editor')
   update(
     @Param('id') id: string,
-    @Body() dto: Partial<CreateCropDto>,
+    @Body() dto: UpdateCropDto,
     @Req() req: AuthRequest,
   ) {
     return this.cropsService.update(id, dto, req.user.userId);
@@ -51,7 +47,7 @@ export class CropsController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin', 'editor')
+  @Roles('admin')
   @HttpCode(204)
   remove(@Param('id') id: string, @Req() req: AuthRequest) {
     return this.cropsService.remove(id, req.user.userId);

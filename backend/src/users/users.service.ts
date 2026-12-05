@@ -15,7 +15,10 @@ export class UsersService {
   findByUsername(username: string): Promise<User | null> {
     return this.usersRepository.findOneBy({ username });
   }
-
+  // 
+  hasAdmin(): Promise<boolean> {
+    return this.usersRepository.existsBy({ role: 'admin' });
+  }
   async findById(id: string): Promise<User> {
     const user = await this.usersRepository.findOneBy({ id });
     if (!user) {

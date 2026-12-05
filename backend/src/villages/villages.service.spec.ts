@@ -1,11 +1,11 @@
-
 import { NotFoundException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Test, TestingModule } from '@nestjs/testing';
-import { IsNull } from 'typeorm';
+import { DataSource } from 'typeorm';
 
 import { Village } from './village.entity';
 import { VillagesService } from './villages.service';
+import { AuditService } from '../audit/audit.service';
 
 describe('VillagesService', () => {
   let service: VillagesService;
@@ -18,8 +18,26 @@ describe('VillagesService', () => {
     softDelete: jest.fn(),
   };
 
+  const mockManager = {
+    getRepository: jest.fn(),
+  };
+
+  const mockDataSource = {
+    transaction: jest.fn(),
+  };
+
+  const mockAuditService = {
+    logChange: jest.fn(),
+  };
+
   beforeEach(async () => {
     jest.clearAllMocks();
+
+    mockManager.getRepository.mockReturnValue(mockRepository);
+    mockDataSource.transaction.mockImplementation(
+      async (callback: (manager: unknown) => unknown) =>
+        callback(mockManager),
+    );
 
     const module: TestingModule =
       await Test.createTestingModule({
@@ -28,6 +46,14 @@ describe('VillagesService', () => {
           {
             provide: getRepositoryToken(Village),
             useValue: mockRepository,
+          },
+          {
+            provide: DataSource,
+            useValue: mockDataSource,
+          },
+          {
+            provide: AuditService,
+            useValue: mockAuditService,
           },
         ],
       }).compile();
@@ -54,6 +80,41 @@ describe('VillagesService', () => {
 
     expect(result).toEqual(village);
     expect(mockRepository.save).toHaveBeenCalled();
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        entityType: 'villages',
+        entityId: '1',
+        action: 'CREATE',
+      }),
+      mockManager,
+    );
+  });
+
+  it('should update a village and write an audit log', async () => {
+    const village = {
+      id: '1',
+      nameAr: 'سبسطية',
+      governorateId: '1',
+    };
+
+    mockRepository.findOne.mockResolvedValue(village);
+    mockRepository.save.mockImplementation(
+      async (value: unknown) => value,
+    );
+
+    const result = await service.update('1', {
+      nameAr: 'سبسطية الجديدة',
+    });
+
+    expect(result.nameAr).toBe('سبسطية الجديدة');
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        entityType: 'villages',
+        entityId: '1',
+        action: 'UPDATE',
+      }),
+      mockManager,
+    );
   });
 
   it('should return one village', async () => {
@@ -90,5 +151,13 @@ describe('VillagesService', () => {
     await service.remove('1');
 
     expect(mockRepository.softDelete).toHaveBeenCalledWith('1');
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        entityType: 'villages',
+        entityId: '1',
+        action: 'DELETE',
+      }),
+      mockManager,
+    );
   });
 });
