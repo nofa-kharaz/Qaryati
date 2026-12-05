@@ -1,8 +1,13 @@
-
 import 'reflect-metadata';
-import 'dotenv/config';
+import { config } from 'dotenv';
 import { DataSource } from 'typeorm';
 import { join } from 'path';
+
+// Same order as the application: environment file first, then .env
+config({
+  path: [`.env.${process.env.NODE_ENV || 'development'}`, '.env'],
+  quiet: true,
+});
 
 export const AppDataSource = new DataSource({
   type: 'mysql',
@@ -12,7 +17,5 @@ export const AppDataSource = new DataSource({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   synchronize: false,
-migrations: [
-  join(__dirname, 'database/migrations/*{.ts,.js}'),
-],
+  migrations: [join(__dirname, 'database/migrations/*{.ts,.js}')],
 });
