@@ -1,0 +1,136 @@
+{
+  "governorates": [
+    ["جنين", "Jenin"], ["طوباس", "Tubas"], ["طولكرم", "Tulkarm"], ["نابلس", "Nablus"],
+    ["قلقيلية", "Qalqilya"], ["سلفيت", "Salfit"], ["رام الله والبيرة", "Ramallah and Al-Bireh"],
+    ["أريحا والأغوار", "Jericho and Al Aghwar"], ["القدس", "Jerusalem"], ["بيت لحم", "Bethlehem"],
+    ["الخليل", "Hebron"], ["شمال غزة", "North Gaza"], ["غزة", "Gaza"],
+    ["دير البلح", "Deir al-Balah"], ["خان يونس", "Khan Yunis"], ["رفح", "Rafah"]
+  ],
+  "references": {
+    "wikiBattir": {
+      "title": "Battir - Wikipedia (population figures cite PCBS 2007 and 2017 censuses)",
+      "sourceType": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Battir"
+    },
+    "wikiSebastia": {
+      "title": "Sebastia, Nablus - Wikipedia (2017 figure cites PCBS preliminary census results)",
+      "sourceType": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Sebastia,_Nablus"
+    },
+    "wikiBurqin": {
+      "title": "Burqin, Palestine - Wikipedia (population figures cite PCBS 2007 and 2017 censuses)",
+      "sourceType": "encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Burqin,_Palestine"
+    },
+    "unescoBattir": {
+      "title": "UNESCO World Heritage List 1492 - Land of Olives and Vines, Battir",
+      "sourceType": "official",
+      "url": "https://whc.unesco.org/en/list/1492"
+    },
+    "unispalBattir": {
+      "title": "UNISPAL - Battir inscribed on the World Heritage List and List in Danger",
+      "sourceType": "official",
+      "url": "https://www.un.org/unispal/?p=194468",
+      "publicationYear": 2014
+    },
+    "unescoSebastia": {
+      "title": "UNESCO World Heritage Committee Decision 48 COM 8B.3 - Sebastia",
+      "sourceType": "official",
+      "url": "https://whc.unesco.org/en/decisions/9154",
+      "publicationYear": 2026
+    }
+  },
+  "crops": [["زيتون", "Olive"], ["عنب", "Grape"], ["باذنجان", "Eggplant"]],
+  "villages": [
+    {
+      "nameAr": "بتير",
+      "nameEn": "Battir",
+      "governorate": "بيت لحم",
+      "latitude": 31.7247222,
+      "longitude": 35.1366667,
+      "areaKm2": 7.4,
+      "elevationM": 760,
+      "nameOrigin": "يرتبط الاسم بموقع بيتار القديم.",
+      "names": [{ "name": "Bateer", "languageCode": "en", "nameType": "TRANSLITERATION", "ref": "wikiBattir" }],
+      "population": [
+        { "year": 2007, "population": 3967, "ref": "wikiBattir" },
+        { "year": 2017, "population": 4696, "ref": "wikiBattir" }
+      ],
+      "history": {
+        "overview": "قرية في محافظة بيت لحم جنوب غرب القدس، تُعرف بوديانها الزراعية ومدرّجاتها الحجرية ونظام ري تقليدي تغذيه الينابيع.",
+        "ref": "unescoBattir"
+      },
+      "events": [
+        {
+          "title": "إدراج بتير على قائمة التراث العالمي",
+          "description": "إدراج المشهد الثقافي في بتير على قائمة التراث العالمي وقائمة التراث العالمي المهدد.",
+          "startYear": 2014,
+          "ref": "unispalBattir"
+        }
+      ],
+      "landmarks": [
+        { "name": "عين البلد", "type": "spring", "ref": "wikiBattir" },
+        { "name": "الحمّام الروماني", "type": "archaeological", "ref": "wikiBattir" },
+        { "name": "خربة اليهود (تل بيتار)", "type": "archaeological", "ref": "wikiBattir" }
+      ],
+      "heritage": [
+        {
+          "name": "المدرّجات الزراعية ونظام الري التقليدي",
+          "category": "agriculture",
+          "description": "قنوات تغذيها ينابيع تروي المدرّجات، وتتوزع المياه بين عائلات القرية بنظام تقليدي.",
+          "ref": "unescoBattir"
+        }
+      ],
+      "crops": ["زيتون", "عنب", "باذنجان"],
+      "nearbyCities": [{ "nameAr": "بيت لحم", "nameEn": "Bethlehem", "distanceKm": 6.4 }]
+    },
+    {
+      "nameAr": "سبسطية",
+      "nameEn": "Sebastia",
+      "governorate": "نابلس",
+      "latitude": 32.2766667,
+      "longitude": 35.1958333,
+      "areaKm2": 4.8,
+      "names": [{ "name": "Sebaste", "languageCode": "en", "nameType": "HISTORICAL", "ref": "unescoSebastia" }],
+      "population": [{ "year": 2017, "population": 3205, "ref": "wikiSebastia" }],
+      "history": {
+        "overview": "تل أثري متعدد الفترات شمال غرب نابلس، سُكن منذ القرن التاسع قبل الميلاد ويُحدَّد عادةً بمدينة السامرة القديمة. أعاد هيرود تسمية المدينة سبسطية، وصارت في العهد البيزنطي مقراً لأسقفية، وأضيفت إليها منشآت في العصور الوسطى والعهد العثماني.",
+        "ref": "unescoSebastia"
+      },
+      "events": [
+        { "title": "إعادة تسمية المدينة سبسطية في عهد هيرود", "description": "27 قبل الميلاد.", "startYear": -27, "ref": "wikiSebastia" },
+        { "title": "تأسيس بلدية سبسطية", "description": "تأسيس المجلس البلدي.", "startYear": 1997, "ref": "wikiSebastia" },
+        {
+          "title": "إدراج سبسطية على قائمة التراث العالمي",
+          "description": "إدراج طارئ على قائمة التراث العالمي وقائمة التراث العالمي المهدد.",
+          "startYear": 2026,
+          "ref": "unescoSebastia"
+        }
+      ],
+      "landmarks": [
+        { "name": "مسجد النبي يحيى", "type": "mosque", "ref": "wikiSebastia" },
+        { "name": "المسرح الروماني", "type": "archaeological", "ref": "wikiSebastia" }
+      ],
+      "crops": ["زيتون"],
+      "nearbyCities": [{ "nameAr": "نابلس", "nameEn": "Nablus", "distanceKm": 12 }]
+    },
+    {
+      "nameAr": "برقين",
+      "nameEn": "Burqin",
+      "governorate": "جنين",
+      "latitude": 32.4555556,
+      "longitude": 35.2602778,
+      "names": [{ "name": "Birqin", "languageCode": "en", "nameType": "TRANSLITERATION", "ref": "wikiBurqin" }],
+      "population": [
+        { "year": 2007, "population": 5685, "ref": "wikiBurqin" },
+        { "year": 2017, "population": 7126, "ref": "wikiBurqin" }
+      ],
+      "history": {
+        "overview": "بلدة في محافظة جنين غرب مدينة جنين، فيها كنيسة القديس جورجيوس التي تعود إلى العهد البيزنطي.",
+        "ref": "wikiBurqin"
+      },
+      "landmarks": [{ "name": "كنيسة القديس جورجيوس (كنيسة برقين)", "type": "church", "ref": "wikiBurqin" }],
+      "nearbyCities": [{ "nameAr": "جنين", "nameEn": "Jenin", "distanceKm": 5 }]
+    }
+  ]
+}
