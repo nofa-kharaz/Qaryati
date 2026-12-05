@@ -1,102 +1,94 @@
-
 import {
-  BadRequestException,
+  ConflictException,
+  NotFoundException,
   ServiceUnavailableException,
 } from '@nestjs/common';
+import { DataSource } from 'typeorm';
 
+import { AuditService } from '../audit/audit.service';
+import { VillagesService } from '../villages/villages.service';
 import { GeocodingService } from './geocoding.service';
+import { GeocodingProviderError } from './providers/geocoding-provider';
 
 describe('GeocodingService', () => {
+  const place = {
+    placeId: 1,
+    displayName: 'Sebastia, Nablus',
+    latitude: 32.276,
+    longitude: 35.197,
+  };
+  const provider = { name: 'Fake', search: jest.fn() };
+  const villages = { findOne: jest.fn() };
+  const audit = { logChange: jest.fn() };
+  const repository = { findOne: jest.fn(), save: jest.fn() };
+  const dataSource = {
+    transaction: jest.fn((work: (manager: unknown) => unknown) =>
+      work({ getRepository: () => repository }),
+    ),
+  };
   let service: GeocodingService;
-  const originalUserAgent = process.env.NOMINATIM_USER_AGENT;
-  const originalFetch = global.fetch;
+
+  const village = (latitude: string | null) => ({
+    id: '1',
+    nameAr: 'سبسطية',
+    nameEn: 'Sebastia',
+    latitude,
+    longitude: latitude,
+  });
 
   beforeEach(() => {
-    service = new GeocodingService();
-    process.env.NOMINATIM_USER_AGENT =
-      'QaryatiTest/1.0 (test@example.com)';
-    jest.restoreAllMocks();
-  });
-
-  afterAll(() => {
-    if (originalUserAgent === undefined) {
-      delete process.env.NOMINATIM_USER_AGENT;
-    } else {
-      process.env.NOMINATIM_USER_AGENT = originalUserAgent;
-    }
-
-    global.fetch = originalFetch;
-  });
-
-  it('should be defined', () => {
-    expect(service).toBeDefined();
-  });
-
-  it('should reject a short search query', async () => {
-    await expect(service.search('a')).rejects.toThrow(
-      BadRequestException,
+    jest.clearAllMocks();
+    provider.search.mockResolvedValue([place]);
+    villages.findOne.mockResolvedValue(village(null));
+    repository.findOne.mockResolvedValue(village(null));
+    repository.save.mockImplementation((value: unknown) =>
+      Promise.resolve(value),
+    );
+    service = new GeocodingService(
+      provider,
+      villages as unknown as VillagesService,
+      audit as unknown as AuditService,
+      dataSource as unknown as DataSource,
     );
   });
 
-  it('should reject an empty query', async () => {
-    await expect(service.search('')).rejects.toThrow(
-      BadRequestException,
-    );
-  });
-
-  it('should reject missing provider configuration', async () => {
-    delete process.env.NOMINATIM_USER_AGENT;
-
-    await expect(
-      service.search('Sebastia, Nablus'),
-    ).rejects.toThrow(ServiceUnavailableException);
-  });
-
-  it('should return results from the external API', async () => {
-    const mockFetch = jest.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => [
-        {
-          place_id: 1,
-          display_name: 'Sebastia, Nablus',
-          lat: '32.276',
-          lon: '35.197',
-        },
-      ],
-    });
-
-    global.fetch = mockFetch as unknown as typeof fetch;
-
-    const result = await service.search(
-      'Sebastia, Nablus',
-    );
-
-    expect(result.source).toBe('external');
-    expect(result.results).toHaveLength(1);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
-  });
-
-  it('should return cached results for repeated searches', async () => {
-    const mockFetch = jest.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => [
-        {
-          place_id: 1,
-          display_name: 'Sebastia, Nablus',
-          lat: '32.276',
-          lon: '35.197',
-        },
-      ],
-    });
-
-    global.fetch = mockFetch as unknown as typeof fetch;
-
-    await service.search('Sebastia, Nablus');
-    const result = await service.search('Sebastia, Nablus');
+  it('should cache repeated searches', async () => {
+    await service.search('Sebastia');
+    const result = await service.search('sebastia');
 
     expect(result.source).toBe('cache');
-    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(provider.search).toHaveBeenCalledTimes(1);
+  });
+
+  it('should turn provider failures into 503', async () => {
+    provider.search.mockRejectedValue(
+      new GeocodingProviderError('unavailable', 'down'),
+    );
+
+    await expect(service.search('Sebastia')).rejects.toThrow(
+      ServiceUnavailableException,
+    );
+  });
+
+  it('should save the chosen location and audit its source', async () => {
+    const saved = await service.applyToVillage('1', { placeId: 1 });
+
+    expect(saved.latitude).toBe('32.2760000');
+    expect(audit.logChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('should not overwrite coordinates silently', async () => {
+    repository.findOne.mockResolvedValue(village('32.1000000'));
+
+    await expect(service.applyToVillage('1', { placeId: 1 })).rejects.toThrow(
+      ConflictException,
+    );
+    expect(repository.save).not.toHaveBeenCalled();
+  });
+
+  it('should reject an unknown place', async () => {
+    await expect(service.applyToVillage('1', { placeId: 99 })).rejects.toThrow(
+      NotFoundException,
+    );
   });
 });

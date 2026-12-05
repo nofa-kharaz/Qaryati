@@ -1,4 +1,3 @@
-
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
@@ -22,35 +21,27 @@ describe('PopulationService', () => {
   const mockAuditService = {
     logChange: jest.fn(),
   };
-const mockManager = {
-  getRepository: jest.fn(() => mockRepository),
-  query: jest.fn(),
-};
-const mockDataSource = {
-  transaction: jest.fn(async (callback) => callback(mockManager)),
-};
+  const mockManager = {
+    getRepository: jest.fn(() => mockRepository),
+    query: jest.fn(),
+  };
+  const mockDataSource = {
+    transaction: jest.fn(async (callback) => callback(mockManager)),
+  };
 
   beforeEach(async () => {
     jest.clearAllMocks();
-mockManager.query.mockResolvedValue([{ id: '1' }]);
-    const module: TestingModule =
-      await Test.createTestingModule({
-        providers: [
-          PopulationService,
-          {
-            provide: getRepositoryToken(Population),
-            useValue: mockRepository,
-          },
-          {
-            provide: AuditService,
-            useValue: mockAuditService,
-          },
-          {
-            provide: DataSource,
-            useValue: mockDataSource,
-          },
-        ],
-      }).compile();
+    mockManager.query.mockResolvedValue([{ id: '1' }]);
+    mockRepository.find.mockResolvedValue([]);
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        PopulationService,
+        { provide: getRepositoryToken(Population), useValue: mockRepository },
+        { provide: AuditService, useValue: mockAuditService },
+        { provide: DataSource, useValue: mockDataSource },
+      ],
+    }).compile();
 
     service = module.get<PopulationService>(PopulationService);
   });
@@ -153,47 +144,73 @@ mockManager.query.mockResolvedValue([{ id: '1' }]);
       ['1'],
     );
   });
+
   it('should reject creating population for missing village', async () => {
-  mockManager.query.mockResolvedValueOnce([]);
+    mockManager.query.mockResolvedValueOnce([]);
 
-  await expect(
-    service.create('99999', 2022, 6500, '1'),
-  ).rejects.toThrow('Village not found');
+    await expect(service.create('99999', 2022, 6500, '1')).rejects.toThrow(
+      'Village not found',
+    );
 
-  expect(mockRepository.save).not.toHaveBeenCalled();
-  expect(mockAuditService.logChange).not.toHaveBeenCalled();
-});
+    expect(mockRepository.save).not.toHaveBeenCalled();
+    expect(mockAuditService.logChange).not.toHaveBeenCalled();
+  });
 
-it('should reject creating population with missing reference', async () => {
-  mockManager.query
-    .mockResolvedValueOnce([{ id: '1' }])
-    .mockResolvedValueOnce([]);
+  it('should reject creating population with missing reference', async () => {
+    mockManager.query
+      .mockResolvedValueOnce([{ id: '1' }])
+      .mockResolvedValueOnce([]);
 
-  await expect(
-    service.create('1', 2022, 6500, '99999'),
-  ).rejects.toThrow('Reference not found');
+    await expect(service.create('1', 2022, 6500, '99999')).rejects.toThrow(
+      'Reference not found',
+    );
 
-  expect(mockRepository.save).not.toHaveBeenCalled();
-  expect(mockAuditService.logChange).not.toHaveBeenCalled();
-});
+    expect(mockRepository.save).not.toHaveBeenCalled();
+    expect(mockAuditService.logChange).not.toHaveBeenCalled();
+  });
 
-it('should reject updating population with missing reference', async () => {
-  const record = {
-    id: '1',
-    villageId: '1',
-    year: 2020,
-    population: 5500,
-    referenceId: '1',
-  };
+  it('should reject updating population with missing reference', async () => {
+    const record = {
+      id: '1',
+      villageId: '1',
+      year: 2020,
+      population: 5500,
+      referenceId: '1',
+    };
 
-  mockRepository.findOneBy.mockResolvedValue(record);
-  mockManager.query.mockResolvedValueOnce([]);
+    mockRepository.findOneBy.mockResolvedValue(record);
+    mockManager.query.mockResolvedValueOnce([]);
 
-  await expect(
-    service.update('1', { referenceId: '99999' }),
-  ).rejects.toThrow('Reference not found');
+    await expect(
+      service.update('1', { referenceId: '99999' }),
+    ).rejects.toThrow('Reference not found');
 
-  expect(mockRepository.save).not.toHaveBeenCalled();
-  expect(mockAuditService.logChange).not.toHaveBeenCalled();
-});
+    expect(mockRepository.save).not.toHaveBeenCalled();
+    expect(mockAuditService.logChange).not.toHaveBeenCalled();
+  });
+
+  it('should mark different values for the same year as DISPUTED', async () => {
+    const first = { id: '1', year: 2020, population: 5000, status: 'PENDING' };
+    const second = { id: '2', year: 2020, population: 7000, status: 'PENDING' };
+    mockRepository.create.mockReturnValue(second);
+    mockRepository.save.mockResolvedValue(second);
+    mockRepository.find.mockResolvedValue([first, second]);
+
+    const result = await service.create('1', 2020, 7000, '2');
+
+    expect(first.status).toBe('DISPUTED');
+    expect(result.status).toBe('DISPUTED');
+  });
+
+  it('should verify one record and dispute the conflicting one', async () => {
+    const first = { id: '1', year: 2020, population: 5000, status: 'DISPUTED' };
+    const second = { id: '2', year: 2020, population: 7000, status: 'DISPUTED' };
+    mockRepository.findOneBy.mockResolvedValue(first);
+    mockRepository.find.mockResolvedValue([first, second]);
+
+    const result = await service.verify('1', 'VERIFIED', '9');
+
+    expect(result.status).toBe('VERIFIED');
+    expect(second.status).toBe('DISPUTED');
+  });
 });

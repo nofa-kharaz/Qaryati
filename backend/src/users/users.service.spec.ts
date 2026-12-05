@@ -1,3 +1,4 @@
+
 import { ConflictException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -13,6 +14,7 @@ describe('UsersService', () => {
     save: jest.fn(),
     find: jest.fn(),
     findOneBy: jest.fn(),
+    existsBy: jest.fn(),
   };
 
   const dto = {
@@ -28,7 +30,10 @@ describe('UsersService', () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         UsersService,
-        { provide: getRepositoryToken(User), useValue: mockRepository },
+        {
+          provide: getRepositoryToken(User),
+          useValue: mockRepository,
+        },
       ],
     }).compile();
 
@@ -45,8 +50,10 @@ describe('UsersService', () => {
     const result = await service.create(dto);
 
     const created = mockRepository.create.mock.calls[0][0];
+
     expect(created.passwordHash).toBeDefined();
     expect(created.passwordHash).not.toBe(dto.password);
+
     expect(result).toEqual({
       id: '1',
       username: 'viewer1',
@@ -59,6 +66,25 @@ describe('UsersService', () => {
     mockRepository.find.mockResolvedValue([{ id: '1' }]);
 
     await expect(service.create(dto)).rejects.toThrow(ConflictException);
+
     expect(mockRepository.save).not.toHaveBeenCalled();
+  });
+
+  // New tests for hasAdmin()
+
+  it('hasAdmin returns true when an admin exists', async () => {
+    mockRepository.existsBy.mockResolvedValue(true);
+
+    await expect(service.hasAdmin()).resolves.toBe(true);
+
+    expect(mockRepository.existsBy).toHaveBeenCalledWith({
+      role: 'admin',
+    });
+  });
+
+  it('hasAdmin returns false when there is no admin', async () => {
+    mockRepository.existsBy.mockResolvedValue(false);
+
+    await expect(service.hasAdmin()).resolves.toBe(false);
   });
 });

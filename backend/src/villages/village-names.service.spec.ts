@@ -1,11 +1,12 @@
-
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
 
 import { Village } from './village.entity';
 import { VillageName } from './village-name.entity';
 import { VillageNamesService } from './village-names.service';
+import { AuditService } from '../audit/audit.service';
 
 describe('VillageNamesService', () => {
   let service: VillageNamesService;
@@ -22,8 +23,26 @@ describe('VillageNamesService', () => {
     findOneBy: jest.fn(),
   };
 
+  const mockManager = {
+    getRepository: jest.fn(),
+  };
+
+  const mockDataSource = {
+    transaction: jest.fn(),
+  };
+
+  const mockAuditService = {
+    logChange: jest.fn(),
+  };
+
   beforeEach(async () => {
     jest.clearAllMocks();
+
+    mockManager.getRepository.mockReturnValue(namesRepository);
+    mockDataSource.transaction.mockImplementation(
+      async (callback: (manager: unknown) => unknown) =>
+        callback(mockManager),
+    );
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -35,6 +54,14 @@ describe('VillageNamesService', () => {
         {
           provide: getRepositoryToken(Village),
           useValue: villagesRepository,
+        },
+        {
+          provide: DataSource,
+          useValue: mockDataSource,
+        },
+        {
+          provide: AuditService,
+          useValue: mockAuditService,
         },
       ],
     }).compile();
@@ -70,6 +97,13 @@ describe('VillageNamesService', () => {
 
     expect(result).toEqual(name);
     expect(namesRepository.save).toHaveBeenCalled();
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        entityType: 'village_names',
+        action: 'CREATE',
+      }),
+      mockManager,
+    );
   });
 
   it('should return village names', async () => {
@@ -135,6 +169,13 @@ describe('VillageNamesService', () => {
 
     expect(result.name).toBe('Sebastia');
     expect(namesRepository.save).toHaveBeenCalled();
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        entityType: 'village_names',
+        action: 'UPDATE',
+      }),
+      mockManager,
+    );
   });
 
   it('should delete a village name', async () => {
@@ -149,5 +190,12 @@ describe('VillageNamesService', () => {
     await service.remove('1');
 
     expect(namesRepository.delete).toHaveBeenCalledWith('1');
+    expect(mockAuditService.logChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        entityType: 'village_names',
+        action: 'DELETE',
+      }),
+      mockManager,
+    );
   });
 });

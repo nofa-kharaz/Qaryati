@@ -1,4 +1,3 @@
-
 import {
   Controller,
   Get,
@@ -7,12 +6,16 @@ import {
   Delete,
   Param,
   Body,
-  ParseIntPipe,
   HttpCode,
   HttpStatus,
+  UseGuards,
 } from '@nestjs/common';
 import { HistoryService } from './history.service';
 import { CreateHistoryDto } from './dto/create-history.dto';
+import { UpdateHistoryDto } from './dto/update-history.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('api/v1/villages/:villageId/history')
 export class HistoryController {
@@ -22,6 +25,8 @@ export class HistoryController {
 
   // CREATE
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   create(
     @Param('villageId') villageId: string,
     @Body() dto: CreateHistoryDto,
@@ -43,15 +48,19 @@ export class HistoryController {
 
   // UPDATE
   @Patch()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   update(
     @Param('villageId') villageId: string,
-    @Body() dto: Partial<CreateHistoryDto>,
+    @Body() dto: UpdateHistoryDto,
   ) {
     return this.historyService.update(villageId, dto);
   }
 
   // DELETE
   @Delete()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(
     @Param('villageId') villageId: string,

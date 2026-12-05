@@ -1,4 +1,3 @@
-
 import {
   IsString,
   IsNotEmpty,
@@ -6,17 +5,18 @@ import {
   IsInt,
   MaxLength,
   IsNumberString,
+  ValidateIf,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class UpdateHistoricalEventDto {
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
   @MaxLength(255)
   title?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @IsNotEmpty()
   description?: string;

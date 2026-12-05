@@ -1,19 +1,21 @@
-
 import {
   Controller,
   Post,
-  Get,
   Patch,
   Delete,
   Param,
   Body,
   HttpCode,
   HttpStatus,
+  UseGuards,
 } from '@nestjs/common';
 
 import { HeritageService } from './heritage.service';
 import { CreateHeritageDto } from './dto/create-heritage.dto';
 import { UpdateHeritageDto } from './dto/update-heritage.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('api/v1')
 export class HeritageController {
@@ -23,6 +25,8 @@ export class HeritageController {
 
   // CREATE
   @Post('villages/:villageId/heritage')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   create(
     @Param('villageId') villageId: string,
     @Body() dto: CreateHeritageDto,
@@ -30,16 +34,10 @@ export class HeritageController {
     return this.heritageService.create(villageId, dto);
   }
 
-  // READ
-  @Get('villages/:villageId/heritage')
-  findByVillage(
-    @Param('villageId') villageId: string,
-  ) {
-    return this.heritageService.findByVillage(villageId);
-  }
-
   // UPDATE
   @Patch('heritage/:heritageId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   update(
     @Param('heritageId') heritageId: string,
     @Body() dto: UpdateHeritageDto,
@@ -49,6 +47,8 @@ export class HeritageController {
 
   // DELETE
   @Delete('heritage/:heritageId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(
     @Param('heritageId') heritageId: string,

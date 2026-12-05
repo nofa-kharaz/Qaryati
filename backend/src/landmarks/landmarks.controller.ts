@@ -1,7 +1,5 @@
-
 import {
   Controller,
-  Get,
   Post,
   Patch,
   Delete,
@@ -9,11 +7,15 @@ import {
   Param,
   HttpCode,
   HttpStatus,
+  UseGuards,
 } from '@nestjs/common';
 
 import { LandmarksService } from './landmarks.service';
 import { CreateLandmarkDto } from './dto/create-landmark.dto';
 import { UpdateLandmarkDto } from './dto/update-landmark.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../auth/roles.guard';
+import { Roles } from '../auth/roles.decorator';
 
 @Controller('api/v1')
 export class LandmarksController {
@@ -23,6 +25,8 @@ export class LandmarksController {
 
   // CREATE
   @Post('villages/:villageId/landmarks')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   create(
     @Param('villageId') villageId: string,
     @Body() dto: CreateLandmarkDto,
@@ -30,16 +34,10 @@ export class LandmarksController {
     return this.landmarksService.create(villageId, dto);
   }
 
-  // READ
-  @Get('villages/:villageId/landmarks')
-  findByVillage(
-    @Param('villageId') villageId: string,
-  ) {
-    return this.landmarksService.findByVillage(villageId);
-  }
-
   // UPDATE
   @Patch('landmarks/:landmarkId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'editor')
   update(
     @Param('landmarkId') landmarkId: string,
     @Body() dto: UpdateLandmarkDto,
@@ -49,6 +47,8 @@ export class LandmarksController {
 
   // DELETE
   @Delete('landmarks/:landmarkId')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(
     @Param('landmarkId') landmarkId: string,

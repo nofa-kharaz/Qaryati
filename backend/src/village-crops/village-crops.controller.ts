@@ -36,9 +36,9 @@ export class VillageCropsController {
     return this.villageCropsService.create(villageId, dto, req.user.userId);
   }
 
-  @Delete(':cropId')
+    @Delete(':cropId')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin', 'editor')
+  @Roles('admin')
   @HttpCode(204)
   remove(
     @Param('villageId') villageId: string,

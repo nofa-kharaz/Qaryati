@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { FacilitiesService } from './facilities.service';
 import { CreateFacilityDto } from './dto/create-facility.dto';
+import { UpdateFacilityDto } from './dto/update-facility.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
@@ -42,7 +43,7 @@ export class FacilitiesController {
   @Roles('admin', 'editor')
   update(
     @Param('facilityId') facilityId: string,
-    @Body() dto: Partial<CreateFacilityDto>,
+    @Body() dto: UpdateFacilityDto,
     @Req() req: AuthRequest,
   ) {
     return this.facilitiesService.update(facilityId, dto, req.user.userId);
@@ -50,7 +51,7 @@ export class FacilitiesController {
 
   @Delete('facilities/:facilityId')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin', 'editor')
+  @Roles('admin')
   @HttpCode(204)
   remove(@Param('facilityId') facilityId: string, @Req() req: AuthRequest) {
     return this.facilitiesService.remove(facilityId, req.user.userId);

@@ -1,5 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { Facility } from './facility.entity';
@@ -23,6 +24,11 @@ describe('FacilitiesService', () => {
   };
 
   const mockAuditService = { logChange: jest.fn() };
+  const mockDataSource = {
+    transaction: jest.fn((work: (manager: unknown) => unknown) =>
+      work({ getRepository: () => mockRepository }),
+    ),
+  };
 
   beforeEach(async () => {
     jest.clearAllMocks();
@@ -39,6 +45,7 @@ describe('FacilitiesService', () => {
           useValue: mockVillagesService,
         },
         { provide: AuditService, useValue: mockAuditService },
+        { provide: DataSource, useValue: mockDataSource },
       ],
     }).compile();
 
@@ -134,6 +141,7 @@ describe('FacilitiesService', () => {
         entityId: '7',
         action: 'CREATE',
       }),
+      expect.anything(),
     );
   });
 });

@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { IndustriesService } from './industries.service';
 import { CreateIndustryDto } from './dto/create-industry.dto';
+import { UpdateIndustryDto } from './dto/update-industry.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
@@ -42,7 +43,7 @@ export class IndustriesController {
   @Roles('admin', 'editor')
   update(
     @Param('industryId') industryId: string,
-    @Body() dto: Partial<CreateIndustryDto>,
+    @Body() dto: UpdateIndustryDto,
     @Req() req: AuthRequest,
   ) {
     return this.industriesService.update(industryId, dto, req.user.userId);
@@ -50,7 +51,7 @@ export class IndustriesController {
 
   @Delete('industries/:industryId')
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('admin', 'editor')
+  @Roles('admin')
   @HttpCode(204)
   remove(@Param('industryId') industryId: string, @Req() req: AuthRequest) {
     return this.industriesService.remove(industryId, req.user.userId);
