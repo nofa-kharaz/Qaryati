@@ -142,7 +142,7 @@ Other measures: password hashing with bcrypt, strict validation, parameterized q
 - Content changes are written to the audit log with the acting user.
 - Conflicting population figures for the same village and year are all kept and marked `DISPUTED`; nothing is overwritten. An admin verifies the correct one. Changing a record resets its verification.
 - Trends exclude `DISPUTED` records.
-- Incomplete data is allowed: unknown fields stay empty instead of being guessed. For example, no source was found for industries in Battir or for the 2007 population of Sebastia.
+- Incomplete data is allowed: unknown fields stay empty instead of being guessed. For example, no source was found for the 2007 population of Sebastia.
 - Geocoding never overwrites existing coordinates unless `overwrite=true`.
 
 Current limitations: verification exists for population records only. Facilities, industries and neighbouring villages added by the seed keep their source as text in `description`, not as a reference link; crops of a village and nearby cities have no source link. Some of these sources are undated, and the Sebastia profile reflects 2012-2013. Some facility names are descriptions rather than official names. Seed population figures come from Wikipedia pages citing PCBS censuses and stay `PENDING` until checked against the original.

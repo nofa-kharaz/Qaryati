@@ -15,6 +15,14 @@ const SOURCES = {
     title: 'Bethlehem Governorate portal - Battir Village Profile',
     url: 'https://www.bethlehem.ps/en/Article/75/Battir-Village-Profile',
   },
+  battirWiki: {
+    title: 'دائرة المعارف الفلسطينية - بتير (بدون تاريخ للمعلومة)',
+    url: 'https://palwiki.najah.edu/index.php/%D8%A8%D8%AA%D9%8A%D8%B1',
+  },
+  battirMedomed: {
+    title: 'MedOmed - Battir and surroundings (undated)',
+    url: 'https://medomed.org/?p=13326',
+  },
   sebastia: {
     title: 'ARIJ - دليل بلدة سبسطية (بيانات 2012-2013)',
     url: 'http://vprofile.arij.org/nablus/ar/pdfs/vprofile/Sabastiya_vp_ar.pdf',
@@ -50,7 +58,10 @@ const villages: {
       ['مركز لجان العمل الصحي', 'health_center', 'battir'],
       ['نادي بتير الرياضي', 'sports_club', 'battir'],
     ],
-    industries: [],
+    industries: [
+      ['معاصر الزيتون (معصرتان)', 'olive_press', 'battirWiki'],
+      ['ورش الحدادة والنجارة والألمنيوم (10 ورش)', 'workshop', 'battirMedomed'],
+    ],
     neighbors: [
       ['حوسان', 'Husan'],
       ['الولجة', 'Al Walaja'],
