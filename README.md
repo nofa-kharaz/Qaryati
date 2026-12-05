@@ -62,10 +62,10 @@ docker compose up -d --build
 docker compose exec backend npm run seed
 ```
 
-Optional fictional demo data (every item is marked as demo):
+Facilities, industries and neighbouring villages (run after the main seed):
 
 ```bash
-docker compose exec backend npx ts-node database/seeds/seed-demo.ts
+docker compose exec backend npx ts-node database/seeds/seed-facilities.ts
 ```
 
 - API: `http://localhost:3000`
@@ -142,10 +142,10 @@ Other measures: password hashing with bcrypt, strict validation, parameterized q
 - Content changes are written to the audit log with the acting user.
 - Conflicting population figures for the same village and year are all kept and marked `DISPUTED`; nothing is overwritten. An admin verifies the correct one. Changing a record resets its verification.
 - Trends exclude `DISPUTED` records.
-- Incomplete data is allowed: unknown fields stay empty instead of being guessed.
+- Incomplete data is allowed: unknown fields stay empty instead of being guessed. For example, no source was found for industries in Battir or for the 2007 population of Sebastia.
 - Geocoding never overwrites existing coordinates unless `overwrite=true`.
 
-Current limitations: verification exists for population records only; facilities, industries, crops of a village and nearby cities have no reference link. Seed population figures come from Wikipedia pages citing PCBS censuses and stay `PENDING` until checked against the original.
+Current limitations: verification exists for population records only. Facilities, industries and neighbouring villages added by the seed keep their source as text in `description`, not as a reference link; crops of a village and nearby cities have no source link. Some of these sources are undated, and the Sebastia profile reflects 2012-2013. Some facility names are descriptions rather than official names. Seed population figures come from Wikipedia pages citing PCBS censuses and stay `PENDING` until checked against the original.
 
 ## 9. External API design
 
