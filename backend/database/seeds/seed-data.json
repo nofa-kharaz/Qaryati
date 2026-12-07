@@ -1,10 +1,69 @@
 {
   "governorates": [
-    ["جنين", "Jenin"], ["طوباس", "Tubas"], ["طولكرم", "Tulkarm"], ["نابلس", "Nablus"],
-    ["قلقيلية", "Qalqilya"], ["سلفيت", "Salfit"], ["رام الله والبيرة", "Ramallah and Al-Bireh"],
-    ["أريحا والأغوار", "Jericho and Al Aghwar"], ["القدس", "Jerusalem"], ["بيت لحم", "Bethlehem"],
-    ["الخليل", "Hebron"], ["شمال غزة", "North Gaza"], ["غزة", "Gaza"],
-    ["دير البلح", "Deir al-Balah"], ["خان يونس", "Khan Yunis"], ["رفح", "Rafah"]
+    [
+      "جنين",
+      "Jenin"
+    ],
+    [
+      "طوباس",
+      "Tubas"
+    ],
+    [
+      "طولكرم",
+      "Tulkarm"
+    ],
+    [
+      "نابلس",
+      "Nablus"
+    ],
+    [
+      "قلقيلية",
+      "Qalqilya"
+    ],
+    [
+      "سلفيت",
+      "Salfit"
+    ],
+    [
+      "رام الله والبيرة",
+      "Ramallah and Al-Bireh"
+    ],
+    [
+      "أريحا والأغوار",
+      "Jericho and Al Aghwar"
+    ],
+    [
+      "القدس",
+      "Jerusalem"
+    ],
+    [
+      "بيت لحم",
+      "Bethlehem"
+    ],
+    [
+      "الخليل",
+      "Hebron"
+    ],
+    [
+      "شمال غزة",
+      "North Gaza"
+    ],
+    [
+      "غزة",
+      "Gaza"
+    ],
+    [
+      "دير البلح",
+      "Deir al-Balah"
+    ],
+    [
+      "خان يونس",
+      "Khan Yunis"
+    ],
+    [
+      "رفح",
+      "Rafah"
+    ]
   ],
   "references": {
     "wikiBattir": {
@@ -38,9 +97,128 @@
       "sourceType": "official",
       "url": "https://whc.unesco.org/en/decisions/9154",
       "publicationYear": 2026
+    },
+    "histBeita": {
+      "title": "PalQura - Beita village, archaeological sites and local history",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/1034/%D8%A8%D9%8A%D8%AA%D8%A7"
+    },
+    "histAwarta": {
+      "title": "PalQura - Awarta, historical shrines and village profile",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/1028"
+    },
+    "histBurin": {
+      "title": "PalQura - Burin village, history and village council",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/905/%D8%B3%D8%A8%D8%A8-%D8%A7%D9%84%D8%AA%D8%B3%D9%85%D9%8A%D8%A9"
+    },
+    "histHuwara": {
+      "title": "PalQura - Huwara village and water sources",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/1063/%D9%85%D8%B5%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87"
+    },
+    "histYabad": {
+      "title": "PalQura - Ya’bad, local history and tobacco traditions",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/1078"
+    },
+    "histArraba": {
+      "title": "Palestinian Heritage Trail - Palaces of Arraba",
+      "sourceType": "official",
+      "url": "https://www.paltrails.ps/content/sites/palaces-of-arraba.html"
+    },
+    "histArrabaPalaces": {
+      "title": "Travel Palestine - Abd al-Hadi Palaces, Arraba",
+      "sourceType": "official",
+      "url": "https://www.travelpalestine.ps/ar/Site/48/Abd-al-Hadi-palaces%2C-Arraba-Castles"
+    },
+    "histQabatiya": {
+      "title": "PalQura - Qabatiya history and archaeological remains",
+      "sourceType": "encyclopedia",
+      "url": "https://www.palqura.com/ar/article/968/%D9%82%D9%8E%D8%A8%D8%A7%D8%B7%D9%92%D9%8A%D9%8E%D8%A9"
+    },
+    "histHusan": {
+      "title": "Travel Palestine - Husan springs and traditional agricultural terraces",
+      "sourceType": "official",
+      "url": "https://www.travelpalestine.ps/en/Article/151/Husan"
+    },
+    "histNahalin": {
+      "title": "PalQura - Nahalin heritage and archaeological sites",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/869"
+    },
+    "histBirzeit": {
+      "title": "RIWAQ - Birzeit historic center and conservation",
+      "sourceType": "research",
+      "url": "https://www.riwaq.org/page/1154"
+    },
+    "histBirzeitFestival": {
+      "title": "Visit Palestine - Birzeit Heritage Week",
+      "sourceType": "website",
+      "url": "https://visitpalestine.ps/destinations/ramallah-2/festivals-and-events-bethlehem-2/"
+    },
+    "histAbud": {
+      "title": "Travel Palestine - Dormition of the Theotokos Church, Aboud",
+      "sourceType": "official",
+      "url": "https://www.travelpalestine.ps/en/Site/29/Dormition-of-the-Theotokos-Church---Al-Aboudieh"
+    },
+    "histAbudBarbara": {
+      "title": "Travel Palestine - St. Barbara Church in Aboud",
+      "sourceType": "official",
+      "url": "https://www.travelpalestine.ps/en/Site/416/St-Barbara-Church-in-Aboud"
+    },
+    "histDeirGhassana": {
+      "title": "RIWAQ - Deir Ghassana historic center and traditional architecture",
+      "sourceType": "research",
+      "url": "https://riwaq.org/page/1155"
+    },
+    "histBiddya": {
+      "title": "PalQura - Biddya history and Roman-era remains",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/1520/%D8%A8%D9%90%D8%AF%D9%92%D9%8A%D9%8E%D8%A7-%D9%85%D9%86-%D9%82%D8%B1%D9%89-%D9%82%D8%B6%D8%A7%D8%A1-%D9%86%D8%A7%D8%A8%D9%84%D8%B3-%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D9%8B"
+    },
+    "histKiflHaris": {
+      "title": "PalQura - Kifl Haris historical shrines and village profile",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/1250/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA"
+    },
+    "histDura": {
+      "title": "Dura Municipality - Dura City and archaeological history",
+      "sourceType": "official",
+      "url": "https://duracity.ps/en/duracity"
+    },
+    "histSair": {
+      "title": "PalQura - Sa’ir village history and archaeological khirbets",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/726/%D8%B3%D9%8E%D8%B9%D9%90%D9%8A%D9%92%D8%B1"
+    },
+    "histAnabta": {
+      "title": "PalQura - Anabta archaeology and historical background",
+      "sourceType": "encyclopedia",
+      "url": "https://palqura.com/ar/article/970/%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1"
+    },
+    "pcbs2017Final": {
+      "title": "PCBS PHC 2017 Census Final Results - Summary, Table 29",
+      "sourceType": "official",
+      "url": "https://www.pcbs.gov.ps/Downloads/book2383.pdf",
+      "publicationYear": 2018
     }
   },
-  "crops": [["زيتون", "Olive"], ["عنب", "Grape"], ["باذنجان", "Eggplant"]],
+  "crops": [
+    [
+      "زيتون",
+      "Olive"
+    ],
+    [
+      "عنب",
+      "Grape"
+    ],
+    [
+      "باذنجان",
+      "Eggplant"
+    ]
+  ],
   "villages": [
     {
       "nameAr": "بتير",
@@ -51,10 +229,25 @@
       "areaKm2": 7.4,
       "elevationM": 760,
       "nameOrigin": "يرتبط الاسم بموقع بيتار القديم.",
-      "names": [{ "name": "Bateer", "languageCode": "en", "nameType": "TRANSLITERATION", "ref": "wikiBattir" }],
+      "names": [
+        {
+          "name": "Bateer",
+          "languageCode": "en",
+          "nameType": "TRANSLITERATION",
+          "ref": "wikiBattir"
+        }
+      ],
       "population": [
-        { "year": 2007, "population": 3967, "ref": "wikiBattir" },
-        { "year": 2017, "population": 4696, "ref": "wikiBattir" }
+        {
+          "year": 2007,
+          "population": 3967,
+          "ref": "wikiBattir"
+        },
+        {
+          "year": 2017,
+          "population": 4696,
+          "ref": "wikiBattir"
+        }
       ],
       "history": {
         "overview": "قرية في محافظة بيت لحم جنوب غرب القدس، تُعرف بوديانها الزراعية ومدرّجاتها الحجرية ونظام ري تقليدي تغذيه الينابيع.",
@@ -69,9 +262,21 @@
         }
       ],
       "landmarks": [
-        { "name": "عين البلد", "type": "spring", "ref": "wikiBattir" },
-        { "name": "الحمّام الروماني", "type": "archaeological", "ref": "wikiBattir" },
-        { "name": "خربة اليهود (تل بيتار)", "type": "archaeological", "ref": "wikiBattir" }
+        {
+          "name": "عين البلد",
+          "type": "spring",
+          "ref": "wikiBattir"
+        },
+        {
+          "name": "الحمّام الروماني",
+          "type": "archaeological",
+          "ref": "wikiBattir"
+        },
+        {
+          "name": "خربة اليهود (تل بيتار)",
+          "type": "archaeological",
+          "ref": "wikiBattir"
+        }
       ],
       "heritage": [
         {
@@ -81,8 +286,18 @@
           "ref": "unescoBattir"
         }
       ],
-      "crops": ["زيتون", "عنب", "باذنجان"],
-      "nearbyCities": [{ "nameAr": "بيت لحم", "nameEn": "Bethlehem", "distanceKm": 6.4 }]
+      "crops": [
+        "زيتون",
+        "عنب",
+        "باذنجان"
+      ],
+      "nearbyCities": [
+        {
+          "nameAr": "بيت لحم",
+          "nameEn": "Bethlehem",
+          "distanceKm": 6.4
+        }
+      ]
     },
     {
       "nameAr": "سبسطية",
@@ -91,15 +306,38 @@
       "latitude": 32.2766667,
       "longitude": 35.1958333,
       "areaKm2": 4.8,
-      "names": [{ "name": "Sebaste", "languageCode": "en", "nameType": "HISTORICAL", "ref": "unescoSebastia" }],
-      "population": [{ "year": 2017, "population": 3205, "ref": "wikiSebastia" }],
+      "names": [
+        {
+          "name": "Sebaste",
+          "languageCode": "en",
+          "nameType": "HISTORICAL",
+          "ref": "unescoSebastia"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 3205,
+          "ref": "wikiSebastia"
+        }
+      ],
       "history": {
         "overview": "تل أثري متعدد الفترات شمال غرب نابلس، سُكن منذ القرن التاسع قبل الميلاد ويُحدَّد عادةً بمدينة السامرة القديمة. أعاد هيرود تسمية المدينة سبسطية، وصارت في العهد البيزنطي مقراً لأسقفية، وأضيفت إليها منشآت في العصور الوسطى والعهد العثماني.",
         "ref": "unescoSebastia"
       },
       "events": [
-        { "title": "إعادة تسمية المدينة سبسطية في عهد هيرود", "description": "27 قبل الميلاد.", "startYear": -27, "ref": "wikiSebastia" },
-        { "title": "تأسيس بلدية سبسطية", "description": "تأسيس المجلس البلدي.", "startYear": 1997, "ref": "wikiSebastia" },
+        {
+          "title": "إعادة تسمية المدينة سبسطية في عهد هيرود",
+          "description": "27 قبل الميلاد.",
+          "startYear": -27,
+          "ref": "wikiSebastia"
+        },
+        {
+          "title": "تأسيس بلدية سبسطية",
+          "description": "تأسيس المجلس البلدي.",
+          "startYear": 1997,
+          "ref": "wikiSebastia"
+        },
         {
           "title": "إدراج سبسطية على قائمة التراث العالمي",
           "description": "إدراج طارئ على قائمة التراث العالمي وقائمة التراث العالمي المهدد.",
@@ -108,11 +346,27 @@
         }
       ],
       "landmarks": [
-        { "name": "مسجد النبي يحيى", "type": "mosque", "ref": "wikiSebastia" },
-        { "name": "المسرح الروماني", "type": "archaeological", "ref": "wikiSebastia" }
+        {
+          "name": "مسجد النبي يحيى",
+          "type": "mosque",
+          "ref": "wikiSebastia"
+        },
+        {
+          "name": "المسرح الروماني",
+          "type": "archaeological",
+          "ref": "wikiSebastia"
+        }
       ],
-      "crops": ["زيتون"],
-      "nearbyCities": [{ "nameAr": "نابلس", "nameEn": "Nablus", "distanceKm": 12 }]
+      "crops": [
+        "زيتون"
+      ],
+      "nearbyCities": [
+        {
+          "nameAr": "نابلس",
+          "nameEn": "Nablus",
+          "distanceKm": 12
+        }
+      ]
     },
     {
       "nameAr": "برقين",
@@ -120,17 +374,558 @@
       "governorate": "جنين",
       "latitude": 32.4555556,
       "longitude": 35.2602778,
-      "names": [{ "name": "Birqin", "languageCode": "en", "nameType": "TRANSLITERATION", "ref": "wikiBurqin" }],
+      "names": [
+        {
+          "name": "Birqin",
+          "languageCode": "en",
+          "nameType": "TRANSLITERATION",
+          "ref": "wikiBurqin"
+        }
+      ],
       "population": [
-        { "year": 2007, "population": 5685, "ref": "wikiBurqin" },
-        { "year": 2017, "population": 7126, "ref": "wikiBurqin" }
+        {
+          "year": 2007,
+          "population": 5685,
+          "ref": "wikiBurqin"
+        },
+        {
+          "year": 2017,
+          "population": 7126,
+          "ref": "wikiBurqin"
+        }
       ],
       "history": {
         "overview": "بلدة في محافظة جنين غرب مدينة جنين، فيها كنيسة القديس جورجيوس التي تعود إلى العهد البيزنطي.",
         "ref": "wikiBurqin"
       },
-      "landmarks": [{ "name": "كنيسة القديس جورجيوس (كنيسة برقين)", "type": "church", "ref": "wikiBurqin" }],
-      "nearbyCities": [{ "nameAr": "جنين", "nameEn": "Jenin", "distanceKm": 5 }]
+      "landmarks": [
+        {
+          "name": "كنيسة القديس جورجيوس (كنيسة برقين)",
+          "type": "church",
+          "ref": "wikiBurqin"
+        }
+      ],
+      "nearbyCities": [
+        {
+          "nameAr": "جنين",
+          "nameEn": "Jenin",
+          "distanceKm": 5
+        }
+      ]
+    },
+    {
+      "nameAr": "بيتا",
+      "nameEn": "Beita",
+      "governorate": "نابلس",
+      "history": {
+        "overview": "بلدة فلسطينية جنوب شرقي نابلس، تضم في نطاق أراضيها خربًا ومواقع أثرية مرتبطة بفترات تاريخية مختلفة، منها آثار تُنسب إلى العصر الروماني في خربة روجان وخربة عوليم.",
+        "ref": "histBeita"
+      },
+      "landmarks": [
+        {
+          "name": "جبل العرمة",
+          "type": "natural_site",
+          "ref": "histBeita"
+        },
+        {
+          "name": "خربة روجان",
+          "type": "archaeological",
+          "ref": "histBeita"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 11682,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "عورتا",
+      "nameEn": "Awarta",
+      "governorate": "نابلس",
+      "history": {
+        "overview": "قرية جنوب شرقي نابلس تحافظ على مواقع ومقامات تاريخية محلية، ومنها مقام العزير ومقامات المفضل وسبعين شيوخ؛ ونسبة المقامات إلى شخصيات دينية هي روايات تراثية وليست إثباتًا أثريًا.",
+        "ref": "histAwarta"
+      },
+      "landmarks": [
+        {
+          "name": "مقام العزير",
+          "type": "shrine",
+          "ref": "histAwarta"
+        },
+        {
+          "name": "مقام سبعين شيوخ",
+          "type": "shrine",
+          "ref": "histAwarta"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "المقامات التاريخية والزيارات الشعبية",
+          "category": "religious_heritage",
+          "description": "تضم القرية مقامات محلية ارتبطت بالرواية الشعبية وتقاليد الزيارة، ومنها المفضل والعزيرات وسبعين شيوخ.",
+          "ref": "histAwarta"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 7054,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "بورين",
+      "nameEn": "Burin",
+      "governorate": "نابلس",
+      "history": {
+        "overview": "قرية فلسطينية جنوب نابلس، شهدت تنظيم العمل المحلي من خلال مجلس قروي أُنشئ عام 1965 بحسب دليل القرية.",
+        "ref": "histBurin"
+      },
+      "events": [
+        {
+          "title": "تأسيس المجلس القروي في بورين",
+          "description": "تأسيس مجلس قروي لإدارة شؤون القرية وفق الملف التعريفي المتاح.",
+          "startYear": 1965,
+          "ref": "histBurin"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 2844,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "حوارة",
+      "nameEn": "Huwara",
+      "governorate": "نابلس",
+      "history": {
+        "overview": "بلدة تقع جنوب نابلس على الطريق التاريخي الواصل بين نابلس والقدس، وقد ارتبط استقرارها المحلي بمصادر مياه منها عين وسط البلدة وبئر قوزة.",
+        "ref": "histHuwara"
+      },
+      "landmarks": [
+        {
+          "name": "بئر قوزة",
+          "type": "well",
+          "ref": "histHuwara"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 6659,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "يعبد",
+      "nameEn": "Ya'bad",
+      "governorate": "جنين",
+      "history": {
+        "overview": "بلدة من محافظة جنين ترتبط ذاكرتها بتاريخ الثورة الفلسطينية؛ وفي محيط يعبد استشهد الشيخ عز الدين القسام في تشرين الثاني/نوفمبر 1935. وتشتهر المنطقة بتقاليد زراعة أوراق التبغ وتجهيزها.",
+        "ref": "histYabad"
+      },
+      "events": [
+        {
+          "title": "استشهاد عز الدين القسام قرب يعبد",
+          "description": "استشهاد الشيخ عز الدين القسام ورفاقه في محيط يعبد في 19 تشرين الثاني/نوفمبر 1935.",
+          "startYear": 1935,
+          "ref": "histYabad"
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "جبل المصلى",
+          "type": "natural_site",
+          "ref": "histYabad"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "زراعة التبغ وتجهيزه تقليديًا",
+          "category": "agricultural_tradition",
+          "description": "من الممارسات الزراعية المحلية التقليدية خياطة أوراق التبغ بعد قطافها وتجهيزها للتجفيف.",
+          "ref": "histYabad"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 16012,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "عرابة",
+      "nameEn": "Arraba",
+      "governorate": "جنين",
+      "history": {
+        "overview": "كانت عرابة في محافظة جنين مركزًا مهمًا لعائلة عبد الهادي في العهد العثماني، وما زالت قصورها وأبنيتها التاريخية شاهدة على دورها الإداري والاجتماعي.",
+        "ref": "histArraba"
+      },
+      "events": [
+        {
+          "title": "قصف قصر صالح عبد الهادي",
+          "description": "تورد المادة التعريفية للقصور أن القصر تعرض للقصف من قبل الحكومة المركزية عام 1858.",
+          "startYear": 1858,
+          "ref": "histArrabaPalaces"
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "قصور آل عبد الهادي",
+          "type": "palace",
+          "ref": "histArraba"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "عمارة قصور قرى الكراسي",
+          "category": "traditional_architecture",
+          "description": "تمثل قصور آل عبد الهادي نمطًا من العمارة الفلسطينية التاريخية ذات الأفنية والتحصينات في الريف خلال العهد العثماني.",
+          "ref": "histArrabaPalaces"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 11479,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "قباطية",
+      "nameEn": "Qabatiya",
+      "governorate": "جنين",
+      "history": {
+        "overview": "بلدة جنوب جنين توجد في نطاق أراضيها مواقع أثرية وخرب تعكس مراحل تاريخية متعددة، بما فيها آثار تعود إلى العصور القديمة والرومانية.",
+        "ref": "histQabatiya"
+      },
+      "events": [
+        {
+          "title": "تأسيس المجلس البلدي في قباطية",
+          "description": "أُنشئ المجلس البلدي في قباطية عام 1971 وفق المادة التعريفية للبلدة.",
+          "startYear": 1971,
+          "ref": "histQabatiya"
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "خربة أم البطم",
+          "type": "archaeological",
+          "ref": "histQabatiya"
+        },
+        {
+          "name": "خربة أم النمل",
+          "type": "archaeological",
+          "ref": "histQabatiya"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 24439,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "حوسان",
+      "nameEn": "Husan",
+      "governorate": "بيت لحم",
+      "history": {
+        "overview": "قرية تقع غرب بيت لحم، ارتبط تاريخ الحياة الزراعية فيها بمصادر المياه الطبيعية والحقول والمدرجات الحجرية التقليدية.",
+        "ref": "histHusan"
+      },
+      "landmarks": [
+        {
+          "name": "عين الحوية",
+          "type": "spring",
+          "ref": "histHusan"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "المدرجات الزراعية والري بالينابيع",
+          "category": "agricultural_heritage",
+          "description": "تحافظ المنطقة على مشهد زراعي تقليدي يرتبط بالينابيع والمدرجات التي استخدمت للزراعة عبر أجيال.",
+          "ref": "histHusan"
+        }
+      ]
+    },
+    {
+      "nameAr": "نحالين",
+      "nameEn": "Nahalin",
+      "governorate": "بيت لحم",
+      "history": {
+        "overview": "قرية جنوب غربي بيت لحم، تشهد مواقعها الأثرية على مراحل قديمة، بما فيها بقايا تنسب إلى العصور الكنعانية والرومانية والبيزنطية.",
+        "ref": "histNahalin"
+      },
+      "landmarks": [
+        {
+          "name": "موقع البد",
+          "type": "archaeological",
+          "ref": "histNahalin"
+        },
+        {
+          "name": "حوش دار أبو فنون",
+          "type": "historic_building",
+          "ref": "histNahalin"
+        }
+      ]
+    },
+    {
+      "nameAr": "بيرزيت",
+      "nameEn": "Birzeit",
+      "governorate": "رام الله والبيرة",
+      "history": {
+        "overview": "بلدة شمال رام الله تتميز بمركزها العمراني التاريخي وأبنيته القديمة، وقد وثّق مركز رواق مباني وحارات تاريخية يعود كثير منها إلى العهد العثماني.",
+        "ref": "histBirzeit"
+      },
+      "events": [
+        {
+          "title": "بدء مشروع إحياء المركز التاريخي في بيرزيت",
+          "description": "بدأت مبادرات تأهيل المركز التاريخي بقيادة رواق ضمن مشروع الحفاظ على النسيج العمراني للبلدة.",
+          "startYear": 2007,
+          "ref": "histBirzeit"
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "المركز التاريخي في بيرزيت",
+          "type": "old_town",
+          "ref": "histBirzeit"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "البيوت الحجرية والأزقة التاريخية",
+          "category": "traditional_architecture",
+          "description": "يشمل التراث العمراني للبلدة بيوتًا حجرية وحارات تاريخية ومباني من الحقبة العثمانية.",
+          "ref": "histBirzeit"
+        },
+        {
+          "name": "أسبوع التراث في بيرزيت",
+          "category": "cultural_festival",
+          "description": "فعالية محلية تُعرض فيها الحرف والفنون والمأكولات والتقاليد الفلسطينية.",
+          "ref": "histBirzeitFestival"
+        }
+      ]
+    },
+    {
+      "nameAr": "عابود",
+      "nameEn": "Abud",
+      "governorate": "رام الله والبيرة",
+      "history": {
+        "overview": "قرية شمال غرب رام الله، تشتهر بمجموعة من الكنائس التاريخية التي تعكس تراثها المسيحي الفلسطيني القديم وارتباطها بتاريخ المنطقة.",
+        "ref": "histAbud"
+      },
+      "landmarks": [
+        {
+          "name": "كنيسة رقاد السيدة العذراء (العابودية)",
+          "type": "church",
+          "ref": "histAbud"
+        },
+        {
+          "name": "كنيسة القديسة بربارة",
+          "type": "church",
+          "ref": "histAbudBarbara"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "الكنائس التاريخية في عابود",
+          "category": "religious_architecture",
+          "description": "تضم عابود كنائس ومواقع دينية تاريخية تمثل جزءًا من التراث المعماري والديني للقرية.",
+          "ref": "histAbud"
+        }
+      ]
+    },
+    {
+      "nameAr": "دير غسانة",
+      "nameEn": "Deir Ghassana",
+      "governorate": "رام الله والبيرة",
+      "history": {
+        "overview": "قرية شمال غربي رام الله اشتهرت بوصفها واحدة من قرى الكراسي في العهد العثماني، وتضم نسيجًا تاريخيًا وقصورًا ارتبطت بعائلة البرغوثي.",
+        "ref": "histDeirGhassana"
+      },
+      "events": [
+        {
+          "title": "إعداد خطة حماية التراث في دير غسانة",
+          "description": "أعد مركز رواق خطة لحماية التراث الثقافي في دير غسانة عام 2005.",
+          "startYear": 2005,
+          "ref": "histDeirGhassana"
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "قصور عائلة البرغوثي",
+          "type": "palace",
+          "ref": "histDeirGhassana"
+        },
+        {
+          "name": "الساحة التاريخية في دير غسانة",
+          "type": "historic_square",
+          "ref": "histDeirGhassana"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "المركز التاريخي وحارات دير غسانة",
+          "category": "traditional_architecture",
+          "description": "يتكون المركز التاريخي من حارات وبيوت وقصور حجرية تعكس تنظيم القرية الاجتماعي في العهد العثماني.",
+          "ref": "histDeirGhassana"
+        }
+      ]
+    },
+    {
+      "nameAr": "بديا",
+      "nameEn": "Biddya",
+      "governorate": "سلفيت",
+      "history": {
+        "overview": "بلدة في محافظة سلفيت كانت تُعد تاريخيًا ضمن قرى قضاء نابلس. تذكر المصادر المحلية شواهد أثرية تعود إلى العصر الروماني وفترات أقدم.",
+        "ref": "histBiddya"
+      },
+      "population": [
+        {
+          "year": 2017,
+          "population": 10451,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "كفل حارس",
+      "nameEn": "Kifl Haris",
+      "governorate": "سلفيت",
+      "history": {
+        "overview": "بلدة في محافظة سلفيت كانت تاريخيًا من قرى قضاء نابلس، وتوجد فيها عدة مقامات دينية تاريخية ترتبط بروايات شعبية محلية حول الشخصيات المنسوبة إليها.",
+        "ref": "histKiflHaris"
+      },
+      "landmarks": [
+        {
+          "name": "مقام ذي الكفل",
+          "type": "shrine",
+          "ref": "histKiflHaris"
+        },
+        {
+          "name": "مقام يوشع",
+          "type": "shrine",
+          "ref": "histKiflHaris"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "المقامات والزيارات الشعبية في كفل حارس",
+          "category": "religious_heritage",
+          "description": "تُعد المقامات القائمة جزءًا من الذاكرة المحلية والممارسات الشعبية، ولا تعني تسمياتها إثباتًا تاريخيًا لهوية المدفونين فيها.",
+          "ref": "histKiflHaris"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 4084,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "دورا",
+      "nameEn": "Dura",
+      "governorate": "الخليل",
+      "history": {
+        "overview": "مدينة فلسطينية في محافظة الخليل ترتبط بتاريخ قديم وتذكر البلدية صلتها بأسماء تاريخية مثل أدورايم وأدورا في العهود القديمة والرومانية.",
+        "ref": "histDura"
+      },
+      "landmarks": [
+        {
+          "name": "مقام النبي نوح",
+          "type": "shrine",
+          "ref": "histDura"
+        },
+        {
+          "name": "تل بيت مرسم",
+          "type": "archaeological",
+          "ref": "histDura"
+        }
+      ],
+      "heritage": [
+        {
+          "name": "المواقع الدينية والعمارة القديمة في دورا",
+          "category": "built_heritage",
+          "description": "تضم المدينة مقامات ومواقع أثرية وبيوتًا حجرية قديمة تمثل مراحل من تاريخها العمراني.",
+          "ref": "histDura"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 39336,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "سعير",
+      "nameEn": "Sa'ir",
+      "governorate": "الخليل",
+      "history": {
+        "overview": "بلدة شمال شرقي الخليل ترتبط مواقعها القديمة بتجمعات تاريخية وخرب أثرية، ومنها بيت عينون وكوازيبا.",
+        "ref": "histSair"
+      },
+      "landmarks": [
+        {
+          "name": "بيت عينون",
+          "type": "archaeological",
+          "ref": "histSair"
+        },
+        {
+          "name": "خربة كوازيبا",
+          "type": "archaeological",
+          "ref": "histSair"
+        }
+      ],
+      "population": [
+        {
+          "year": 2017,
+          "population": 20722,
+          "ref": "pcbs2017Final"
+        }
+      ]
+    },
+    {
+      "nameAr": "عنبتا",
+      "nameEn": "Anabta",
+      "governorate": "طولكرم",
+      "history": {
+        "overview": "بلدة في محافظة طولكرم لها شواهد أثرية قديمة وتاريخ مرتبط بالحركة الوطنية الفلسطينية خلال فترة الانتداب البريطاني.",
+        "ref": "histAnabta"
+      },
+      "events": [
+        {
+          "title": "مشاركة أهل عنبتا في ثورة 1936",
+          "description": "تذكر المادة التاريخية المحلية مشاركة أهالي عنبتا في أحداث الثورة الفلسطينية ضد الانتداب البريطاني عام 1936.",
+          "startYear": 1936,
+          "ref": "histAnabta"
+        }
+      ],
+      "landmarks": [
+        {
+          "name": "خربة أبي خميش",
+          "type": "archaeological",
+          "ref": "histAnabta"
+        }
+      ]
     }
   ]
 }
