@@ -2,7 +2,7 @@
 
 ## 1. Objective
 
-The objective of performance testing is to evaluate the Qaryati backend under read and authenticated write workloads and measure the impact of caching on API response times.
+The objective of performance testing is to evaluate the Qaryati backend under read-heavy and authenticated write workloads, identify potential performance bottlenecks, and measure the impact of caching on API response times.
 
 ## 2. Testing Environment
 
@@ -12,78 +12,140 @@ The objective of performance testing is to evaluate the Qaryati backend under re
 - ORM: TypeORM
 - Test Database: qaryati_seed_test
 - Dataset: 20 villages
-- Server: localhost:3001
+- Server: http://localhost:3001
+- Testing Date: December 7, 2026
 
 ## 3. Testing Scenarios
 
-### Read-Heavy Scenario
+### 3.1 Read-Heavy Scenario
+
+This scenario evaluates the performance of frequently accessed village and population endpoints.
 
 - GET /api/v1/villages
 - GET /api/v1/villages/1/population
 - Virtual Users: 3
 - Duration: 30 seconds
 - Sleep Time: 3 seconds per iteration
+- Total Requests: 60 per test
 
-### Authenticated Write-Heavy Scenario
+The same scenario was executed twice, once with caching disabled and once with caching enabled.
+
+### 3.2 Authenticated Write Scenario
+
+This scenario evaluates authenticated population record creation.
 
 - POST /api/v1/villages/1/population
 - Authentication: JWT Bearer Token
 - Virtual Users: 1
 - Iterations: 10
 - Sleep Time: 1 second per iteration
+- Total Requests: 10
+- Expected HTTP Status: 201 Created
+
+The authentication token is supplied through an environment variable rather than being hardcoded in the testing script.
 
 ## 4. Before and After Caching Results
 
 | Metric | Before Caching | After Caching |
 |---|---:|---:|
-| Average Response Time | 6.27 ms | 2.80 ms |
-| P95 Response Time | 11.71 ms | 6.26 ms |
-| Maximum Response Time | 50.13 ms | 13.35 ms |
+| Average Response Time | 6.278 ms | 2.809 ms |
+| P95 Latency | 11.716 ms | 6.265 ms |
+| Maximum Response Time | 50.135 ms | 13.355 ms |
 | Throughput | 1.988 req/s | 1.994 req/s |
 | Total Requests | 60 | 60 |
+| Successful Requests | 60 | 60 |
 | Success Rate | 100% | 100% |
 | Error Rate | 0% | 0% |
 
-## 5. Performance Improvements
+## 5. Bottleneck Analysis
 
-- Average response time decreased by 55.34%.
-- P95 response time decreased by 46.54%.
-- Maximum response time decreased by 73.37%.
-- Both tests achieved a 100% success rate.
-- Caching functionality was confirmed using the X-Cache MISS and HIT response headers.
+Repeated read requests to the villages and population endpoints were identified as a potential performance bottleneck because they require repeated database access and response processing.
 
-## 6. Authenticated Write Test Results
+Without caching, repeated requests may introduce unnecessary database queries and increase response latency.
+
+The observed reduction in response times after enabling caching supports this explanation. However, detailed database and application profiling would be required to identify the exact bottleneck conclusively.
+
+## 6. Optimization and Performance Improvements
+
+Caching was enabled to reduce repeated database access and response processing by reusing previously retrieved responses.
+
+The caching mechanism was verified using the following HTTP response headers:
+
+- X-Cache: MISS — The requested response was not available in the cache.
+- X-Cache: HIT — The requested response was retrieved from the cache.
+
+The measured performance improvements were:
+
+- Average response time decreased by approximately 55.3%.
+- P95 latency decreased by approximately 46.5%.
+- Maximum response time decreased by approximately 73.4%.
+- Both tests maintained a 100% success rate.
+- Both tests maintained a 0% error rate.
+
+Throughput remained approximately two requests per second because the testing script included a three-second sleep interval.
+
+## 7. Authenticated Write Test Results
 
 | Metric | Result |
 |---|---:|
+| Virtual Users | 1 |
 | Total Requests | 10 |
 | Successful Requests | 10 |
-| Average Response Time | 25.83 ms |
-| P95 Response Time | 32.86 ms |
-| Maximum Response Time | 35.83 ms |
-| Throughput | 0.973 req/s |
+| Average Response Time | 50.51 ms |
+| Minimum Response Time | 22.82 ms |
+| Median Response Time | 58.73 ms |
+| P95 Latency | 68.39 ms |
+| Maximum Response Time | 68.83 ms |
+| Throughput | 0.948 req/s |
 | Success Rate | 100% |
 | Error Rate | 0% |
+| Execution Duration | 10.5 seconds |
 
-All ten population records were successfully inserted into the test database. The temporary population records were removed after testing.
+All ten authenticated requests successfully created population records and returned HTTP status 201.
 
-## 7. API Documentation
+The temporary population records were removed from the isolated test database after testing to preserve the original population dataset.
 
-Public API documentation is available through Apidog:
+## 8. API Documentation
+
+The Qaryati API documentation was published using Apidog and contains 74 API endpoints.
+
+Public API Documentation:
 
 https://5byyctrzl3.apidog.io
 
-## 8. Testing Files
+The public documentation link was tested without requiring an account or team invitation.
 
-- read-heavy.js
-- write-heavy.js
-- before-cache.json
-- after-cache.json
+GitHub Repository:
 
-## 9. Limitations
+https://github.com/nofa-kharaz/Qaryati
 
-Testing was conducted locally using a small dataset and a light workload. Throughput was limited by the configured sleep intervals. The comparison evaluates the effect of caching on read operations rather than maximum system capacity or the independent impact of database indexing.
+## 9. Testing Files
 
-## 10. Conclusion
+The following files are included in the performance directory:
 
-The results demonstrate that caching reduced API response times under the tested workload while maintaining a 100% success rate. Authenticated write operations were also successfully validated. Further testing with larger datasets and higher concurrency is recommended to evaluate system scalability.
+- read-heavy.js — Read-heavy testing script.
+- write-heavy.js — Authenticated write testing script.
+- before-cache.json — Performance results with caching disabled.
+- after-cache.json — Performance results with caching enabled.
+- write-results.json — Authenticated write performance results.
+- README.md — Performance testing report.
+
+## 10. Limitations
+
+Performance testing was conducted locally using a dataset of 20 villages and a light workload.
+
+Throughput was limited by the configured sleep intervals. Therefore, the measured throughput does not represent the maximum capacity of the system.
+
+The before-and-after comparison evaluates the effect of caching on read operations. It does not independently measure database indexing improvements or write performance optimization.
+
+The authenticated write results represent the latest successful test execution. Further testing with larger datasets, repeated measurements, and higher concurrency is recommended to evaluate scalability and performance consistency.
+
+## 11. Conclusion
+
+The performance testing results demonstrate that caching improved API response times under the tested workload.
+
+The average response time decreased by approximately 55.3%, while p95 latency decreased by approximately 46.5%.
+
+The authenticated write scenario also completed successfully, with all ten requests returning the expected HTTP status.
+
+All reported tests achieved a 100% success rate and a 0% error rate, demonstrating reliable API operation under the tested conditions.
